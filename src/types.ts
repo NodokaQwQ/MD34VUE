@@ -107,3 +107,27 @@ export interface MdLocaleOption {
   flag?: string
   disabled?: boolean
 }
+
+export interface MdLineChartSeries {
+  key: string
+  label: string
+  data: number[]
+  color?: string
+  area?: boolean
+  dashed?: boolean
+}
+
+export interface MdChartSegment {
+  key: string
+  label: string
+  value: number
+  color?: string
+}
+
+export interface MdBarChartItem {
+  key: string
+  label: string
+  value: number
+  max?: number
+  color?: string
+}

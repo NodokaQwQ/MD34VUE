@@ -67,6 +67,40 @@
   transform: translate(-50%, -50%);
 }
 
+/* Inline Vector Icon (Material Symbols Rounded aligned, zero external font dependency) */
+.md34-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.md34-icon--filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+.md34-icon--18 {
+  width: 18px;
+  height: 18px;
+}
+
+.md34-icon--24 {
+  width: 24px;
+  height: 24px;
+}
+
+.md34-icon--48 {
+  width: 48px;
+  height: 48px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .md34-state-layer::before {
     transition: none;

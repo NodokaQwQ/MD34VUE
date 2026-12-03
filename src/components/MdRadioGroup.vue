@@ -6,7 +6,7 @@
       class="md34-choice"
       :class="item.disabled ? 'md34-choice--disabled' : ''"
     >
-      <span class="md34-radio md34-state-layer">
+      <span class="md34-radio md34-state-layer" :class="item.key === modelValue ? 'md34-radio--checked' : ''">
         <input
           class="md34-sr-only"
           type="radio"
@@ -17,7 +17,7 @@
           @change="select(item)"
         />
         <span class="md34-radio__ring" aria-hidden="true">
-          <span class="md34-radio__dot" />
+          <span v-if="item.key === modelValue" class="md34-radio__dot" />
         </span>
       </span>
       <span class="md34-choice__label">

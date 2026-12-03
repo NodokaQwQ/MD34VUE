@@ -12,8 +12,13 @@
       @keydown.enter.prevent="toggle"
       @keydown.space.prevent="toggle"
     >
-      <span v-if="$slots.icon" class="md34-language-switcher__icon" aria-hidden="true">
-        <slot name="icon" :locale="currentLocale" />
+      <span class="md34-language-switcher__icon" aria-hidden="true">
+        <slot name="icon" :locale="currentLocale">
+          <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h10M10 5v3c0 4-2 7-5 9" />
+            <path d="M7 12c1.5 2 3.5 3.5 5 4.5M14 19l3-8 3 8M15 16h4" />
+          </svg>
+        </slot>
       </span>
       <span v-if="showFlag && currentLocale?.flag" class="md34-language-switcher__flag" aria-hidden="true">
         {{ currentLocale.flag }}
@@ -21,7 +26,11 @@
       <span class="md34-language-switcher__label">
         {{ currentLocale?.shortLabel ?? currentLocale?.code?.toUpperCase() ?? fallbackLabel }}
       </span>
-      <span class="md34-language-switcher__chevron" aria-hidden="true">⌄</span>
+      <span class="md34-language-switcher__chevron" aria-hidden="true">
+        <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 10l5 5 5-5" />
+        </svg>
+      </span>
     </button>
 
     <Teleport to="body">
@@ -53,7 +62,11 @@
             </span>
           </span>
           <span v-if="locale.code === modelValue" class="md34-language-switcher__check" aria-hidden="true">
-            <slot name="checkIcon">✓</slot>
+            <slot name="checkIcon">
+              <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </slot>
           </span>
         </button>
       </div>

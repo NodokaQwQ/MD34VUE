@@ -21,12 +21,14 @@
         </button>
         <button
           v-if="closable"
-          class="md34-snackbar__close md34-state-layer md34-focus-ring"
+          class="md34-snackbar__close md34-state-layer md34-focus-ring md34-touch-target"
           type="button"
           :aria-label="closeLabel"
           @click="emit('update:modelValue', false)"
         >
-          ×
+          <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
       </div>
     </Transition>

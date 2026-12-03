@@ -4,7 +4,8 @@
     :class="[
       navItems?.length || $slots.rail ? 'md34-app-shell--with-rail' : '',
       railMode === 'mini' ? 'md34-app-shell--mini-rail' : '',
-      collapsed ? 'md34-app-shell--collapsed' : ''
+      collapsed ? 'md34-app-shell--collapsed' : '',
+      $slots.rightRail ? 'md34-app-shell--with-right-rail' : ''
     ]"
   >
     <header class="md34-app-shell__topbar md34-scope-chrome">
@@ -18,7 +19,9 @@
           @click="emit('update:collapsed', !collapsed)"
         >
           <slot name="collapseIcon" :collapsed="collapsed">
-            {{ collapsed ? '›' : '‹' }}
+            <svg class="md34-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </slot>
         </button>
         <span v-if="logo || $slots.logo" class="md34-app-shell__logo">
@@ -51,7 +54,7 @@
             :aria-current="item.key === activeKey ? 'page' : undefined"
             @click="emit('nav', item.key)"
           >
-            <slot name="navIcon" :item="item" />
+            <slot name="navIcon" :item="item" :active="item.key === activeKey" />
             <span class="md34-app-shell__nav-label">{{ item.label }}</span>
             <MdBadge v-if="item.badge !== undefined" class="md34-app-shell__nav-badge" variant="secondary">{{ item.badge }}</MdBadge>
           </component>
@@ -62,6 +65,10 @@
     <main class="md34-app-shell__main md34-scope-content">
       <slot />
     </main>
+
+    <aside v-if="$slots.rightRail" class="md34-app-shell__right-rail md34-scope-chrome">
+      <slot name="rightRail" />
+    </aside>
   </div>
 </template>
 

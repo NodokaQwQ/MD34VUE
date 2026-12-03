@@ -35,7 +35,7 @@ withDefaults(
   }>(),
   {
     trendTone: 'neutral',
-    variant: 'filled'
+    variant: 'elevated'
   }
 )
 </script>

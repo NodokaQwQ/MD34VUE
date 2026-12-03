@@ -1,7 +1,12 @@
 <template>
   <div class="md34-search" :class="disabled ? 'md34-search--disabled' : ''" role="search">
     <span class="md34-search__icon" aria-hidden="true">
-      <slot name="leading">⌕</slot>
+      <slot name="leading">
+        <svg class="md34-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+      </slot>
     </span>
     <input
       :id="id"
@@ -17,12 +22,14 @@
     />
     <button
       v-if="modelValue"
-      class="md34-search__clear md34-state-layer md34-focus-ring"
+      class="md34-search__clear md34-state-layer md34-focus-ring md34-touch-target"
       type="button"
       :aria-label="clearLabel"
       @click="clear"
     >
-      ×
+      <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
     </button>
   </div>
 </template>

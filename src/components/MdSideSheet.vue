@@ -1,7 +1,12 @@
 <template>
   <Teleport to="body">
     <Transition name="md34-sheet-fade">
-      <div v-if="modelValue" class="md34-sheet-host" :class="`md34-sheet-host--${mode}`">
+      <div
+        v-if="modelValue"
+        class="md34-sheet-host"
+        :class="[`md34-sheet-host--${mode}`, `md34-sheet-host--${side}`]"
+        @keydown.esc="close"
+      >
         <div v-if="mode === 'modal'" class="md34-sheet-scrim" @click="closeOnScrim && close()" />
         <aside
           class="md34-side-sheet"
@@ -13,8 +18,10 @@
           <header v-if="title || $slots.header" class="md34-side-sheet__header">
             <slot name="header">
               <h2 :id="titleId" class="md34-side-sheet__title">{{ title }}</h2>
-              <button class="md34-side-sheet__close md34-state-layer md34-focus-ring" type="button" :aria-label="closeLabel" @click="close">
-                ×
+              <button class="md34-side-sheet__close md34-state-layer md34-focus-ring md34-touch-target" type="button" :aria-label="closeLabel" @click="close">
+                <svg class="md34-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
               </button>
             </slot>
           </header>

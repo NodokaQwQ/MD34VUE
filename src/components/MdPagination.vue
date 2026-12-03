@@ -18,18 +18,20 @@
 
     <div class="md34-pagination__pages">
       <button
-        class="md34-pagination__button md34-state-layer md34-focus-ring"
+        class="md34-pagination__button md34-state-layer md34-focus-ring md34-touch-target"
         type="button"
         :disabled="page <= 1"
         :aria-label="previousLabel"
         @click="goTo(page - 1)"
       >
-        ‹
+        <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
       </button>
       <button
         v-for="(item, index) in visiblePages"
         :key="`${item}-${index}`"
-        class="md34-pagination__button md34-state-layer md34-focus-ring"
+        class="md34-pagination__button md34-state-layer md34-focus-ring md34-touch-target"
         :class="item === page ? 'md34-pagination__button--active' : ''"
         type="button"
         :disabled="typeof item !== 'number'"
@@ -39,13 +41,15 @@
         {{ item }}
       </button>
       <button
-        class="md34-pagination__button md34-state-layer md34-focus-ring"
+        class="md34-pagination__button md34-state-layer md34-focus-ring md34-touch-target"
         type="button"
         :disabled="page >= totalPages"
         :aria-label="nextLabel"
         @click="goTo(page + 1)"
       >
-        ›
+        <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
       </button>
     </div>
   </nav>

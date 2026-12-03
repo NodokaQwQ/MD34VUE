@@ -1,0 +1,258 @@
+/* ==========================================================================
+   MD34VUE — Chart Styles & 24-Color Adaptive Data Visualization Palette
+   Aligned to md34vue_material_design_3.html Section 6
+   ========================================================================== */
+
+:root,
+.md34-theme,
+.light,
+[data-theme="light"] {
+  /* Core 8 Chart Series (Light) */
+  --md34-chart-1: #006874;
+  --md34-chart-2: #844C73;
+  --md34-chart-3: #35BD9A;
+  --md34-chart-4: #E8A11F;
+  --md34-chart-5: #525E7D;
+  --md34-chart-6: #D946EF;
+  --md34-chart-7: #0EA5E9;
+  --md34-chart-8: #BA1A1A;
+
+  /* Full 24-Color Series Tokens (Light) */
+  --md34-chart-series-1: var(--md34-chart-1);
+  --md34-chart-series-2: var(--md34-chart-2);
+  --md34-chart-series-3: var(--md34-chart-3);
+  --md34-chart-series-4: var(--md34-chart-4);
+  --md34-chart-series-5: var(--md34-chart-5);
+  --md34-chart-series-6: var(--md34-chart-6);
+  --md34-chart-series-7: var(--md34-chart-7);
+  --md34-chart-series-8: var(--md34-chart-8);
+  --md34-chart-series-9: #0F766E;
+  --md34-chart-series-10: #9333EA;
+  --md34-chart-series-11: #2563EB;
+  --md34-chart-series-12: #EA580C;
+  --md34-chart-series-13: #16A34A;
+  --md34-chart-series-14: #E11D48;
+  --md34-chart-series-15: #0891B2;
+  --md34-chart-series-16: #CA8A04;
+  --md34-chart-series-17: #4F46E5;
+  --md34-chart-series-18: #BE185D;
+  --md34-chart-series-19: #059669;
+  --md34-chart-series-20: #D97706;
+  --md34-chart-series-21: #0284C7;
+  --md34-chart-series-22: #7C3AED;
+  --md34-chart-series-23: #65A30D;
+  --md34-chart-series-24: #DC2626;
+
+  --md34-chart-grid: rgba(74, 74, 85, 0.14);
+  --md34-chart-axis: var(--md34-outline-variant);
+  --md34-chart-text: var(--md34-on-surface-variant);
+}
+
+.dark,
+[data-theme="dark"] {
+  /* Core 8 Chart Series (Dark) */
+  --md34-chart-1: #82D3E0;
+  --md34-chart-2: #F7B2DF;
+  --md34-chart-3: #6EE7B7;
+  --md34-chart-4: #FCD34D;
+  --md34-chart-5: #BAC6EA;
+  --md34-chart-6: #F5A6FF;
+  --md34-chart-7: #7AD7FF;
+  --md34-chart-8: #FFB4AB;
+
+  /* Full 24-Color Series Tokens (Dark) */
+  --md34-chart-series-1: var(--md34-chart-1);
+  --md34-chart-series-2: var(--md34-chart-2);
+  --md34-chart-series-3: var(--md34-chart-3);
+  --md34-chart-series-4: var(--md34-chart-4);
+  --md34-chart-series-5: var(--md34-chart-5);
+  --md34-chart-series-6: var(--md34-chart-6);
+  --md34-chart-series-7: var(--md34-chart-7);
+  --md34-chart-series-8: var(--md34-chart-8);
+  --md34-chart-series-9: #5EEAD4;
+  --md34-chart-series-10: #D8B4FE;
+  --md34-chart-series-11: #93C5FD;
+  --md34-chart-series-12: #FDBA74;
+  --md34-chart-series-13: #86EFAC;
+  --md34-chart-series-14: #FDA4AF;
+  --md34-chart-series-15: #67E8F9;
+  --md34-chart-series-16: #FDE047;
+  --md34-chart-series-17: #A5B4FC;
+  --md34-chart-series-18: #F9A8D4;
+  --md34-chart-series-19: #34D399;
+  --md34-chart-series-20: #FBBF24;
+  --md34-chart-series-21: #38BDF8;
+  --md34-chart-series-22: #C4B5FD;
+  --md34-chart-series-23: #BEF264;
+  --md34-chart-series-24: #F87171;
+
+  --md34-chart-grid: rgba(168, 168, 179, 0.14);
+}
+
+/* Chart Layout & Card Container */
+.md34-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.md34-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--md34-shape-medium);
+  background-color: color-mix(in srgb, var(--md34-surface-container-low) 82%, transparent);
+  backdrop-filter: blur(var(--md34-glass-blur-sm)) saturate(125%);
+  -webkit-backdrop-filter: blur(var(--md34-glass-blur-sm)) saturate(125%);
+  border: 1px solid var(--md34-outline-variant);
+  color: var(--md34-on-surface);
+}
+
+.md34-chart-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.md34-chart-card__title {
+  margin: 0;
+  font-size: var(--md34-typescale-title-medium-size);
+  line-height: var(--md34-typescale-title-medium-line-height);
+  font-weight: 600;
+}
+
+.md34-chart-card__subtitle {
+  margin: 2px 0 0;
+  font-size: var(--md34-typescale-body-small-size);
+  line-height: var(--md34-typescale-body-small-line-height);
+  color: var(--md34-on-surface-variant);
+}
+
+.md34-chart-box {
+  position: relative;
+  background: color-mix(in srgb, var(--md34-surface-container-lowest) 75%, transparent);
+  border: 1px solid var(--md34-outline-variant);
+  border-radius: var(--md34-shape-medium);
+  padding: 14px;
+}
+
+.md34-chart-box--donut {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.md34-chart-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.md34-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: var(--md34-typescale-body-small-size);
+  color: var(--md34-on-surface-variant);
+}
+
+.md34-chart-legend--column {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.md34-chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.md34-chart-legend__item--interactive {
+  cursor: pointer;
+}
+
+.md34-chart-legend__item--dimmed {
+  opacity: 0.45;
+}
+
+.md34-chart-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.md34-chart-point {
+  cursor: pointer;
+  transition: r 0.15s ease, opacity 0.15s ease;
+}
+
+.md34-chart-segment {
+  cursor: pointer;
+  transition: stroke-width 0.18s ease, opacity 0.18s ease;
+}
+
+.md34-chart-tooltip {
+  position: absolute;
+  z-index: 20;
+  padding: 6px 10px;
+  border-radius: var(--md34-shape-small);
+  background-color: color-mix(in srgb, var(--md34-surface-container) 88%, transparent);
+  backdrop-filter: blur(var(--md34-glass-blur-sm));
+  -webkit-backdrop-filter: blur(var(--md34-glass-blur-sm));
+  box-shadow: var(--md34-elevation-2);
+  border: 1px solid var(--md34-outline-variant);
+  color: var(--md34-on-surface);
+  font-family: var(--md34-font-mono);
+  font-size: var(--md34-typescale-label-small-size);
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+/* Segmented Status Distribution Progress */
+.md34-seg-progress {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  gap: 2px;
+  border-radius: var(--md34-shape-full);
+  overflow: hidden;
+  background-color: var(--md34-surface-container-highest);
+}
+
+.md34-seg-progress__item {
+  height: 100%;
+  border-radius: 2px;
+  transition: width var(--md34-motion-expr-effects-default-duration) var(--md34-motion-expr-effects-default-curve);
+}
+
+.md34-seg-progress-block {
+  display: grid;
+  gap: 6px;
+}
+
+.md34-seg-progress-block__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--md34-typescale-body-small-size);
+  color: var(--md34-on-surface-variant);
+}
+
+.md34-seg-progress-block__value {
+  font-family: var(--md34-font-mono);
+  color: var(--md34-on-surface);
+}

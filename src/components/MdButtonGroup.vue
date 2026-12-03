@@ -1,7 +1,7 @@
 <template>
   <div
     class="md34-button-group"
-    :class="`md34-button-group--${variant}`"
+    :class="[`md34-button-group--${variant}`, size !== 'md' ? `md34-button-group--${size}` : '']"
     role="group"
     :aria-label="ariaLabel"
   >
@@ -16,6 +16,14 @@
       @click="onSelect(item)"
     >
       <slot name="item" :item="item" :selected="isSelected(item.key)">
+        <svg
+          v-if="showCheck && isSelected(item.key)"
+          class="md34-icon md34-icon--18"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M5 13l4 4L19 7" />
+        </svg>
         <span>{{ item.label }}</span>
       </slot>
     </button>
@@ -23,19 +31,23 @@
 </template>
 
 <script setup lang="ts">
-import type { MdButtonGroupVariant, MdTabItem } from '../types'
+import type { MdButtonGroupVariant, MdSize, MdTabItem } from '../types'
 
 const props = withDefaults(
   defineProps<{
     modelValue: string | string[]
     items: MdTabItem[]
     variant?: MdButtonGroupVariant
+    size?: MdSize
     multiSelect?: boolean
+    showCheck?: boolean
     ariaLabel?: string
   }>(),
   {
     variant: 'connected',
+    size: 'md',
     multiSelect: false,
+    showCheck: true,
     ariaLabel: 'Button group'
   }
 )

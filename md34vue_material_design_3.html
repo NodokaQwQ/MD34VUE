@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-scope="content">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD34VUE — Material Design 3 统一背景双色域视觉规范手册</title>
+  <style>
+    :root {
+      /* Unified Neutral Surface Hierarchy — Light (全页面统一中性底色，不分区染色) */
+      --md34-surface: #F6F6F8;
+      --md34-surface-dim: #DCDCE0;
+      --md34-surface-bright: #FFFFFF;
+      --md34-surface-lowest: #FFFFFF;
+      --md34-surface-low: #F0F0F4;
+      --md34-surface-default: #EAEAEF;
+      --md34-surface-high: #E4E4EA;
+      --md34-surface-highest: #DDDDE4;
+      --md34-on-surface: #18181D;
+      --md34-on-surface-variant: #4A4A55;
+      --md34-outline: #767684;
+      --md34-outline-variant: #C9C9D4;
+      --md34-inverse-surface: #2D2D35;
+      --md34-inverse-on-surface: #F2F2F6;
+      --md34-scrim: rgba(0, 0, 0, 0.32);
+      --md34-shadow: #000000;
+
+      /* Chrome Accent (Cyan) — Light */
+      --chrome-primary: #006874;
+      --chrome-on-primary: #FFFFFF;
+      --chrome-primary-container: #9EEFFD;
+      --chrome-on-primary-container: #004F58;
+      --chrome-secondary: #4A6267;
+      --chrome-on-secondary: #FFFFFF;
+      --chrome-secondary-container: #CDE7EC;
+      --chrome-on-secondary-container: #334B4F;
+      --chrome-tertiary: #525E7D;
+      --chrome-on-tertiary: #FFFFFF;
+      --chrome-tertiary-container: #DAE2FF;
+      --chrome-on-tertiary-container: #3B4664;
+      --chrome-inverse-primary: #82D3E0;
+      --chrome-fixed: #9EEFFD;
+      --chrome-fixed-dim: #82D3E0;
+      --chrome-on-fixed: #001F24;
+      --chrome-on-fixed-variant: #004F58;
+
+      /* Content Accent (Magenta) — Light */
+      --content-primary: #844C73;
+      --content-on-primary: #FFFFFF;
+      --content-primary-container: #FFD7EF;
+      --content-on-primary-container: #69345A;
+      --content-secondary: #705766;
+      --content-on-secondary: #FFFFFF;
+      --content-secondary-container: #FADAEC;
+      --content-on-secondary-container: #57404E;
+      --content-tertiary: #815340;
+      --content-on-tertiary: #FFFFFF;
+      --content-tertiary-container: #FFDBCD;
+      --content-on-tertiary-container: #663C2A;
+      --content-inverse-primary: #F7B2DF;
+      --content-fixed: #FFD7EF;
+      --content-fixed-dim: #F7B2DF;
+      --content-on-fixed: #360B2B;
+      --content-on-fixed-variant: #69345A;
+
+      /* Global Extended Semantic Roles */
+      --md34-error: #BA1A1A;
+      --md34-on-error: #FFFFFF;
+      --md34-error-container: #FFDAD6;
+      --md34-on-error-container: #93000A;
+      --md34-success: #35BD9A;
+      --md34-on-success: #002117;
+      --md34-success-container: #C9EEE4;
+      --md34-on-success-container: #082D23;
+      --md34-warning: #E8A11F;
+      --md34-on-warning: #2C1B00;
+      --md34-warning-container: #F8DDA3;
+      --md34-on-warning-container: #2C1B00;
+
+      /* Shape Scale (M3 10 Steps) */
+      --md34-shape-none: 0px;
+      --md34-shape-xs: 4px;
+      --md34-shape-sm: 8px;
+      --md34-shape-md: 12px;
+      --md34-shape-lg: 16px;
+      --md34-shape-lg-inc: 20px;
+      --md34-shape-xl: 28px;
+      --md34-shape-xl-inc: 32px;
+      --md34-shape-xxl: 48px;
+      --md34-shape-full: 9999px;
+
+      /* Elevation (M3 Levels 0-5) */
+      --md34-elevation-0: none;
+      --md34-elevation-1: 0 1px 2px rgba(0,0,0,0.16), 0 1px 3px 1px rgba(0,0,0,0.08);
+      --md34-elevation-2: 0 1px 2px rgba(0,0,0,0.18), 0 2px 6px 2px rgba(0,0,0,0.10);
+      --md34-elevation-3: 0 4px 8px 3px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.18);
+      --md34-elevation-4: 0 6px 10px 4px rgba(0,0,0,0.12), 0 2px 3px rgba(0,0,0,0.20);
+      --md34-elevation-5: 0 8px 12px 6px rgba(0,0,0,0.14), 0 4px 4px rgba(0,0,0,0.22);
+
+      /* Motion Physics */
+      --md34-motion-expr-spatial-default: 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00);
+      --md34-motion-expr-effects-fast: 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00);
+      --md34-motion-std-spatial-default: 500ms cubic-bezier(0.27, 1.06, 0.18, 1.00);
+
+      --icon-grade: 0;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --md34-surface: #121216;
+      --md34-surface-dim: #0E0E12;
+      --md34-surface-bright: #2B2B33;
+      --md34-surface-lowest: #0B0B0F;
+      --md34-surface-low: #18181D;
+      --md34-surface-default: #1E1E24;
+      --md34-surface-high: #26262E;
+      --md34-surface-highest: #30303A;
+      --md34-on-surface: #ECECF1;
+      --md34-on-surface-variant: #A8A8B3;
+      --md34-outline: #7C7C88;
+      --md34-outline-variant: #32323C;
+      --md34-inverse-surface: #ECECF1;
+      --md34-inverse-on-surface: #1C1C22;
+      --icon-grade: -25;
+
+      /* Chrome Accent (Cyan) — Dark */
+      --chrome-primary: #82D3E0;
+      --chrome-on-primary: #00363D;
+      --chrome-primary-container: #004F58;
+      --chrome-on-primary-container: #9EEFFD;
+      --chrome-secondary: #B1CBD0;
+      --chrome-on-secondary: #1C3438;
+      --chrome-secondary-container: #203D42;
+      --chrome-on-secondary-container: #CDE7EC;
+      --chrome-tertiary: #BAC6EA;
+      --chrome-on-tertiary: #24304D;
+      --chrome-tertiary-container: #3B4664;
+      --chrome-on-tertiary-container: #DAE2FF;
+      --chrome-inverse-primary: #006874;
+
+      /* Content Accent (Magenta) — Dark */
+      --content-primary: #F7B2DF;
+      --content-on-primary: #4F1E43;
+      --content-primary-container: #5C294E;
+      --content-on-primary-container: #FFD7EF;
+      --content-secondary: #DDBECF;
+      --content-on-secondary: #3F2A38;
+      --content-secondary-container: #493141;
+      --content-on-secondary-container: #FADAEC;
+      --content-tertiary: #F5B9A1;
+      --content-on-tertiary: #4B2716;
+      --content-tertiary-container: #663C2A;
+      --content-on-tertiary-container: #FFDBCD;
+      --content-inverse-primary: #844C73;
+
+      --md34-error: #FFB4AB;
+      --md34-on-error: #690005;
+      --md34-error-container: #7A1219;
+      --md34-on-error-container: #FFDAD6;
+      --md34-success: #6EE7B7;
+      --md34-on-success: #003828;
+      --md34-success-container: #0D3E31;
+      --md34-on-success-container: #C9EEE4;
+      --md34-warning: #FCD34D;
+      --md34-on-warning: #451A03;
+      --md34-warning-container: #4E3407;
+      --md34-on-warning-container: #F8DDA3;
+    }
+
+    [data-scope="content"] {
+      --md34-primary: var(--content-primary);
+      --md34-on-primary: var(--content-on-primary);
+      --md34-primary-container: var(--content-primary-container);
+      --md34-on-primary-container: var(--content-on-primary-container);
+      --md34-secondary: var(--content-secondary);
+      --md34-on-secondary: var(--content-on-secondary);
+      --md34-secondary-container: var(--content-secondary-container);
+      --md34-on-secondary-container: var(--content-on-secondary-container);
+      --md34-tertiary: var(--content-tertiary);
+      --md34-on-tertiary: var(--content-on-tertiary);
+      --md34-tertiary-container: var(--content-tertiary-container);
+      --md34-on-tertiary-container: var(--content-on-tertiary-container);
+      --md34-inverse-primary: var(--content-inverse-primary);
+    }
+
+    [data-scope="chrome"] {
+      --md34-primary: var(--chrome-primary);
+      --md34-on-primary: var(--chrome-on-primary);
+      --md34-primary-container: var(--chrome-primary-container);
+      --md34-on-primary-container: var(--chrome-on-primary-container);
+      --md34-secondary: var(--chrome-secondary);
+      --md34-on-secondary: var(--chrome-on-secondary);
+      --md34-secondary-container: var(--chrome-secondary-container);
+      --md34-on-secondary-container: var(--chrome-on-secondary-container);
+      --md34-tertiary: var(--chrome-tertiary);
+      --md34-on-tertiary: var(--chrome-on-tertiary);
+      --md34-tertiary-container: var(--chrome-tertiary-container);
+      --md34-on-tertiary-container: var(--chrome-on-tertiary-container);
+      --md34-inverse-primary: var(--chrome-inverse-primary);
+    }
+
+    /* Material Symbols Rounded (Inline Vector SVG — 0 external font dependency) */
+    .m3-icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .m3-icon.filled { fill: currentColor; stroke: none; }
+    .m3-icon.s18 { width: 18px; height: 18px; }
+    .m3-icon.s24 { width: 24px; height: 24px; }
+    .m3-icon.s48 { width: 48px; height: 48px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--md34-surface);
+      background-image:
+        radial-gradient(60% 45% at 12% 8%, color-mix(in srgb, var(--chrome-primary) 9%, transparent), transparent 70%),
+        radial-gradient(55% 45% at 88% 12%, color-mix(in srgb, var(--content-primary) 8%, transparent), transparent 70%);
+      background-attachment: fixed;
+      color: var(--md34-on-surface);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* Topbar (Unified Surface) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--md34-surface) 76%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .nav-pills { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-pill {
+      padding: 6px 12px;
+      border-radius: var(--md34-shape-full);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--md34-on-surface-variant);
+      text-decoration: none;
+    }
+    .nav-pill:hover { background-color: var(--chrome-secondary-container); color: var(--chrome-on-secondary-container); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* M3 Buttons (40dp height, 16dp horizontal padding, Label Large 14px/500) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--md34-shape-full);
+      transition: transform 0.12s ease, border-radius 0.18s ease, background-color 0.15s ease;
+    }
+    .btn.xs { height: 32px; font-size: 12px; padding: 0 12px; }
+    .btn.lg { height: 48px; font-size: 15px; padding: 0 24px; }
+    .btn.square { border-radius: var(--md34-shape-md); }
+    .btn:active { transform: scale(0.97); border-radius: var(--md34-shape-sm); }
+    .btn-filled { background-color: var(--md34-primary); color: var(--md34-on-primary); }
+    .btn-tonal { background-color: var(--md34-secondary-container); color: var(--md34-on-secondary-container); }
+    .btn-elevated { background-color: var(--md34-surface-low); color: var(--md34-primary); box-shadow: var(--md34-elevation-1); }
+    .btn-outlined { background-color: transparent; color: var(--md34-primary); border: 1px solid var(--md34-outline); }
+    .btn-text { background-color: transparent; color: var(--md34-primary); padding: 0 12px; }
+    .btn-text:hover { background-color: color-mix(in srgb, var(--md34-primary) 8%, transparent); }
+    .btn-danger { background-color: var(--md34-error); color: var(--md34-on-error); }
+    .btn-chrome { background-color: var(--chrome-primary); color: var(--chrome-on-primary); }
+    .btn-chrome-tonal { background-color: var(--chrome-secondary-container); color: var(--chrome-on-secondary-container); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; transform: none; }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* M3 Cards (12dp radius, 16dp padding; Elevated = surface-low + level1, Filled = surface-highest, Outlined = surface + 1px outline-variant) */
+    .m3-card-elevated {
+      background-color: color-mix(in srgb, var(--md34-surface-low) 80%, transparent);
+      backdrop-filter: blur(12px);
+      border-radius: var(--md34-shape-md);
+      padding: 16px;
+      box-shadow: var(--md34-elevation-1);
+    }
+    .m3-card-filled {
+      background-color: var(--md34-surface-highest);
+      border-radius: var(--md34-shape-md);
+      padding: 16px;
+    }
+    .m3-card-outlined {
+      background-color: var(--md34-surface);
+      border: 1px solid var(--md34-outline-variant);
+      border-radius: var(--md34-shape-md);
+      padding: 16px;
+    }
+
+    .hero {
+      background-color: color-mix(in srgb, var(--md34-surface-low) 80%, transparent);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border: 1px solid var(--md34-outline-variant);
+      border-radius: var(--md34-shape-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500; padding: 4px 12px;
+      border-radius: var(--md34-shape-full);
+      background-color: var(--md34-primary-container);
+      color: var(--md34-on-primary-container);
+    }
+    .badge-chrome { background-color: var(--chrome-primary-container); color: var(--chrome-on-primary-container); }
+    .badge-content { background-color: var(--content-primary-container); color: var(--content-on-primary-container); }
+    .hero h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin-bottom: 8px; }
+    .hero p { color: var(--md34-on-surface-variant); font-size: 15px; max-width: 72ch; }
+
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .section-head h2 { font-size: 21px; font-weight: 700; }
+    .section-head p { font-size: 13px; color: var(--md34-on-surface-variant); }
+
+    .card {
+      background-color: color-mix(in srgb, var(--md34-surface-low) 82%, transparent);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      border: 1px solid var(--md34-outline-variant);
+      border-radius: var(--md34-shape-md);
+      padding: 20px;
+    }
+    .card-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .card-sub { font-size: 12px; color: var(--md34-on-surface-variant); }
+
+    /* Swatches */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+    .swatch {
+      border-radius: var(--md34-shape-md); overflow: hidden;
+      border: 1px solid var(--md34-outline-variant); cursor: pointer; text-align: left;
+      background: var(--md34-surface-default); font-family: inherit; transition: transform 0.14s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); }
+    .swatch-color { height: 52px; padding: 8px 10px; display: flex; align-items: flex-end; justify-content: space-between; font-size: 11px; font-weight: 600; }
+    .swatch-meta { padding: 8px 10px; color: var(--md34-on-surface); }
+    .swatch-name { font-size: 12px; font-weight: 600; display: block; }
+    .swatch-hex { font-size: 11px; color: var(--md34-on-surface-variant); }
+
+    /* M3 Chips (32dp height, 8dp radius, 18dp icon, label-large) */
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      height: 32px;
+      padding: 0 16px;
+      border-radius: var(--md34-shape-sm);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      border: 1px solid var(--md34-outline-variant);
+      background-color: transparent;
+      color: var(--md34-on-surface-variant);
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chip.has-icon { padding: 0 12px 0 8px; }
+    .chip.active {
+      background-color: var(--md34-secondary-container);
+      color: var(--md34-on-secondary-container);
+      border-color: transparent;
+    }
+
+    /* Typography 15 Roles */
+    .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .type-row { padding: 8px 0; border-bottom: 1px solid var(--md34-outline-variant); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .type-row:last-child { border-bottom: none; }
+
+    /* Shape */
+    .shape-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; margin-top: 12px; }
+    .shape-box {
+      background-color: var(--md34-primary-container); color: var(--md34-on-primary-container);
+      border: 1px solid var(--md34-primary); padding: 12px 6px; text-align: center;
+      font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+
+    /* Elevation & Motion */
+    .elev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .elev-card {
+      border-radius: var(--md34-shape-md); padding: 14px; border: 1px solid var(--md34-outline-variant);
+      cursor: pointer; text-align: left; font-family: inherit; color: var(--md34-on-surface);
+    }
+    .motion-track { background-color: var(--md34-surface-highest); border-radius: 999px; height: 32px; padding: 4px; display: flex; align-items: center; margin-top: 6px; }
+    .motion-puck { width: 24px; height: 24px; border-radius: 50%; background-color: var(--md34-primary); transform: translateX(0); }
+    .motion-puck.run-es { transition: var(--md34-motion-expr-spatial-default); transform: translateX(200px); }
+    .motion-puck.run-ee { transition: var(--md34-motion-expr-effects-fast); transform: translateX(200px); }
+    .motion-puck.run-ss { transition: var(--md34-motion-std-spatial-default); transform: translateX(200px); }
+    .motion-puck.run-lin { transition: transform 500ms linear; transform: translateX(200px); }
+
+    /* WYSIWYG Unified-Background AppShell */
+    .wysiwyg-shell {
+      display: grid;
+      grid-template-columns: 204px 1fr 56px;
+      grid-template-rows: 56px 1fr;
+      background-color: var(--md34-surface);
+      border: 1px solid var(--md34-outline-variant);
+      border-radius: var(--md34-shape-xl);
+      overflow: hidden;
+      min-height: 390px;
+    }
+    .wysiwyg-shell.collapsed { grid-template-columns: 72px 1fr 56px; }
+    .wysiwyg-topbar {
+      grid-column: 1 / -1;
+      background-color: var(--md34-surface);
+      padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .wysiwyg-rail {
+      background-color: var(--md34-surface);
+      padding: 12px 10px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .wysiwyg-right-rail {
+      background-color: var(--md34-surface);
+      padding: 12px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .rail-item {
+      display: flex; align-items: center; gap: 12px;
+      height: 44px; padding: 0 14px; border-radius: var(--md34-shape-full);
+      border: none; background: transparent; color: var(--md34-on-surface-variant);
+      font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-align: left;
+    }
+    .rail-item.active {
+      background-color: var(--chrome-secondary-container);
+      color: var(--chrome-on-secondary-container);
+      font-weight: 600;
+    }
+    .rail-item.active .m3-icon { fill: currentColor; stroke: none; }
+    .wysiwyg-shell.collapsed .rail-label { display: none; }
+    .wysiwyg-shell.collapsed .rail-item { justify-content: center; padding: 0; width: 48px; margin: 0 auto; }
+
+    .wysiwyg-main {
+      background-color: var(--md34-surface);
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat-card {
+      background-color: color-mix(in srgb, var(--md34-surface-low) 78%, transparent);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border-radius: var(--md34-shape-md);
+      padding: 16px;
+      box-shadow: var(--md34-elevation-1);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .stat-val { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .stat-icon {
+      width: 32px; height: 32px; border-radius: var(--md34-shape-sm);
+      background-color: var(--content-primary-container);
+      color: var(--content-on-primary-container);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Playground */
+    .md3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+
+    /* M3 Tabs (48dp height, 3dp rounded primary indicator) */
+    .md34-tabs { display: flex; border-bottom: 1px solid var(--md34-outline-variant); }
+    .md34-tab {
+      flex: 1; height: 48px; border: none; background: transparent;
+      color: var(--md34-on-surface-variant); font-family: inherit; font-size: 14px; font-weight: 500;
+      cursor: pointer; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .md34-tab.active { color: var(--md34-primary); }
+    .md34-tab.active::after {
+      content: ""; position: absolute; bottom: 0; left: 20%; right: 20%;
+      height: 3px; border-radius: 3px 3px 0 0; background-color: var(--md34-primary);
+    }
+
+    /* M3 Connected Button Group & Split Button */
+    .connected-group { display: inline-flex; gap: 2px; }
+    .conn-btn {
+      height: 40px; padding: 0 16px; border: 1px solid var(--md34-outline);
+      background: transparent; color: var(--md34-on-surface); font-family: inherit; font-size: 14px; font-weight: 500;
+      cursor: pointer; border-radius: var(--md34-shape-sm); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .conn-btn:first-child { border-radius: 999px 8px 8px 999px; }
+    .conn-btn:last-child { border-radius: 8px 999px 999px 8px; }
+    .conn-btn.active {
+      background-color: var(--md34-secondary-container); color: var(--md34-on-secondary-container);
+      border-color: transparent; border-radius: 999px;
+    }
+    .split-btn { display: inline-flex; gap: 2px; }
+    .split-btn .btn:first-child { border-radius: 999px 4px 4px 999px; }
+    .split-btn .btn:last-child { border-radius: 4px 999px 999px 4px; padding: 0 10px; }
+
+    /* M3 Icon Button (40dp visual inside 48dp hit target) */
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; position: relative;
+    }
+    .icon-btn::after { content: ""; position: absolute; inset: -4px; }
+    .icon-btn.standard { background: transparent; color: var(--md34-on-surface-variant); }
+    .icon-btn.filled { background: var(--md34-primary); color: var(--md34-on-primary); }
+    .icon-btn.tonal { background: var(--md34-secondary-container); color: var(--md34-on-secondary-container); }
+    .icon-btn.outlined { background: transparent; border: 1px solid var(--md34-outline); color: var(--md34-on-surface-variant); }
+    .icon-btn.toggled { background: var(--md34-primary-container); color: var(--md34-on-primary-container); }
+    .icon-btn.toggled .m3-icon { fill: currentColor; stroke: none; }
+
+    /* M3 Badges (6dp dot / 16dp large count on 24dp icon) */
+    .badge-anchor { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--md34-on-surface-variant); }
+    .badge-dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--md34-error); }
+    .badge-count {
+      position: absolute; top: 2px; right: -2px; min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 999px; background: var(--md34-error); color: var(--md34-on-error);
+      font-size: 11px; font-weight: 500; line-height: 16px; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Progress & Loading */
+    .progress-track { width: 100%; height: 4px; border-radius: 999px; background-color: var(--md34-secondary-container); position: relative; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--md34-primary); transition: width 0.2s ease; }
+    .progress-stop { position: absolute; right: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--md34-primary); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--md34-secondary-container); border-top-color: var(--md34-primary); animation: spin 0.9s linear infinite; }
+    .loading-morph { width: 26px; height: 26px; border-radius: 8px; background-color: var(--md34-primary); animation: spin 1.6s ease-in-out infinite; }
+
+    /* Lists & Dividers (56/72dp, 0dp item radius) */
+    .m3-list { background-color: var(--md34-surface); border: 1px solid var(--md34-outline-variant); border-radius: var(--md34-shape-md); overflow: hidden; }
+    .m3-list-item { padding: 8px 16px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+    .m3-divider { height: 1px; background-color: var(--md34-outline-variant); width: 100%; }
+    .m3-divider.inset { width: calc(100% - 16px); margin-left: 16px; }
+
+    /* M3 Switch (52x32dp) */
+    .m3-switch {
+      position: relative; width: 52px; height: 32px; border-radius: 999px;
+      background-color: var(--md34-surface-highest); border: 2px solid var(--md34-outline);
+      cursor: pointer; padding: 0; transition: 0.2s ease;
+    }
+    .m3-switch::after {
+      content: ""; position: absolute; top: 50%; left: 6px; width: 16px; height: 16px;
+      border-radius: 50%; background: var(--md34-outline); transform: translateY(-50%); transition: 0.2s ease;
+    }
+    .m3-switch.on { background: var(--md34-primary); border-color: var(--md34-primary); }
+    .m3-switch.on::after { left: 24px; width: 24px; height: 24px; background: var(--md34-on-primary); }
+
+    /* M3 Text Fields (56dp Filled & Outlined) */
+    .field-filled {
+      background-color: var(--md34-surface-highest); border-radius: 4px 4px 0 0;
+      border-bottom: 1px solid var(--md34-on-surface-variant); padding: 8px 16px; min-height: 56px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .field-filled:focus-within { border-bottom: 2px solid var(--md34-primary); }
+    .field-outlined {
+      background-color: transparent; border-radius: 4px; border: 1px solid var(--md34-outline);
+      padding: 8px 16px; min-height: 56px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .field-outlined:focus-within { border: 2px solid var(--md34-primary); }
+    .field-filled input, .field-outlined textarea, .field-outlined select {
+      border: none; background: transparent; outline: none; color: var(--md34-on-surface); font-family: inherit; font-size: 16px; width: 100%;
+    }
+    .search-bar { height: 56px; background: var(--md34-surface-high); border-radius: 999px; padding: 0 16px; display: flex; align-items: center; gap: 12px; }
+    .search-bar input { border: none; background: transparent; outline: none; color: var(--md34-on-surface); font-family: inherit; font-size: 16px; width: 100%; }
+
+    /* Menu, Tooltip, Snackbar, Skeleton */
+    .menu-wrap { position: relative; display: inline-block; }
+    .m3-menu {
+      position: absolute; top: calc(100% + 4px); left: 0; min-width: 196px;
+      background: color-mix(in srgb, var(--md34-surface-default) 82%, transparent);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%); border-radius: var(--md34-shape-xs);
+      box-shadow: var(--md34-elevation-2); padding: 8px 0; display: none; z-index: 60;
+    }
+    .m3-menu.open { display: block; }
+    .m3-menu-item {
+      width: 100%; height: 48px; padding: 0 16px; border: none; background: transparent;
+      color: var(--md34-on-surface); text-align: left; font-family: inherit; font-size: 14px;
+      cursor: pointer; display: flex; align-items: center; gap: 12px;
+    }
+    .m3-menu-item:hover { background: color-mix(in srgb, var(--md34-on-surface) 8%, transparent); }
+
+    .tooltip-plain { background: var(--md34-inverse-surface); color: var(--md34-inverse-on-surface); border-radius: 4px; padding: 4px 8px; height: 24px; display: inline-flex; align-items: center; font-size: 12px; }
+    .tooltip-rich { background: color-mix(in srgb, var(--md34-surface-default) 84%, transparent); backdrop-filter: blur(14px); border-radius: 12px; padding: 12px 16px; box-shadow: var(--md34-elevation-2); font-size: 12px; }
+    .snackbar-demo { background: color-mix(in srgb, var(--md34-inverse-surface) 88%, transparent); backdrop-filter: blur(12px); color: var(--md34-inverse-on-surface); border-radius: 4px; min-height: 48px; padding: 8px 8px 8px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; box-shadow: var(--md34-elevation-3); }
+
+    @keyframes pulse { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+    .skeleton-line { height: 14px; border-radius: 4px; background: var(--md34-surface-highest); animation: pulse 1.4s ease-in-out infinite; }
+
+    /* Table */
+    .data-table-shell { background: color-mix(in srgb, var(--md34-surface-low) 82%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--md34-outline-variant); border-radius: var(--md34-shape-md); overflow: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    th { font-weight: 500; font-size: 14px; color: var(--md34-on-surface-variant); height: 56px; padding: 0 16px; border-bottom: 1px solid var(--md34-outline-variant); background: var(--md34-surface-default); white-space: nowrap; }
+    td { height: 52px; padding: 0 16px; border-bottom: 1px solid var(--md34-outline-variant); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    .status-pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+
+    /* Scrims (32% opacity) */
+    .md3-scrim { position: fixed; inset: 0; background: var(--md34-scrim); display: none; align-items: center; justify-content: center; z-index: 90; padding: 20px; }
+    .md3-scrim.open { display: flex; }
+    .md3-dialog { width: 100%; max-width: 420px; background: color-mix(in srgb, var(--md34-surface-high) 84%, transparent); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); border-radius: 28px; padding: 24px; box-shadow: var(--md34-elevation-3); display: flex; flex-direction: column; gap: 16px; }
+    .md3-sheet-scrim { position: fixed; inset: 0; background: var(--md34-scrim); display: none; justify-content: flex-end; z-index: 90; }
+    .md3-sheet-scrim.open { display: flex; }
+    .md3-side-sheet { width: min(400px, 94vw); height: 100%; background: color-mix(in srgb, var(--md34-surface-low) 84%, transparent); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); border-radius: 16px 0 0 16px; padding: 24px; box-shadow: var(--md34-elevation-1); display: flex; flex-direction: column; justify-content: space-between; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: color-mix(in srgb, var(--md34-inverse-surface) 88%, transparent); backdrop-filter: blur(12px); color: var(--md34-inverse-on-surface);
+      padding: 10px 18px; border-radius: 4px; font-size: 13px; opacity: 0; pointer-events: none;
+      transition: 0.2s ease; z-index: 120; box-shadow: var(--md34-elevation-3);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .hero, .wysiwyg-shell { grid-template-columns: 1fr; }
+      .wysiwyg-right-rail { display: none; }
+    }
+
+    /* Chart Styles & 12-Color Core Palette */
+    :root {
+      --md34-chart-1: #006874; --md34-chart-2: #844C73; --md34-chart-3: #35BD9A; --md34-chart-4: #E8A11F;
+      --md34-chart-5: #525E7D; --md34-chart-6: #D946EF; --md34-chart-7: #0EA5E9; --md34-chart-8: #BA1A1A;
+      --md34-chart-grid: rgba(74, 74, 85, 0.14);
+    }
+    [data-theme="dark"] {
+      --md34-chart-1: #82D3E0; --md34-chart-2: #F7B2DF; --md34-chart-3: #6EE7B7; --md34-chart-4: #FCD34D;
+      --md34-chart-5: #BAC6EA; --md34-chart-6: #F5A6FF; --md34-chart-7: #7AD7FF; --md34-chart-8: #FFB4AB;
+      --md34-chart-grid: rgba(168, 168, 179, 0.14);
+    }
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .chart-box {
+      background: color-mix(in srgb, var(--md34-surface-lowest) 75%, transparent);
+      border: 1px solid var(--md34-outline-variant);
+      border-radius: var(--md34-shape-md);
+      padding: 14px;
+    }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--md34-on-surface-variant); margin-top: 8px; }
+    .chart-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
+    .seg-progress { display: flex; width: 100%; height: 10px; gap: 2px; border-radius: 999px; overflow: hidden; background: var(--md34-surface-highest); }
+    .seg-progress > span { height: 100%; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#006874" />
+          <path d="M16 44 L26 20 L34 36 L42 22 L48 44" fill="none" stroke="#9EEFFD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="46" cy="18" r="6" fill="#F7B2DF" />
+        </svg>
+        <span>MD34VUE · M3 规范手册</span>
+      </div>
+      <nav class="nav-pills" aria-label="导航">
+        <a class="nav-pill" href="#wysiwyg-section">控制台实景</a>
+        <a class="nav-pill" href="#color-section">全量色板</a>
+        <a class="nav-pill" href="#styles-section">字阶·圆角·图标·动效</a>
+        <a class="nav-pill" href="#components-section">34 组件工坊</a>
+        <a class="nav-pill" href="#charts-section">图表样式</a>
+        <a class="nav-pill" href="#audit-section">改造清单</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="scope-toggle" class="btn xs btn-chrome-tonal" type="button">交互主色：Content 洋红</button>
+        <button id="theme-toggle" class="btn xs btn-chrome" type="button">切换亮色模式</button>
+        <button id="copy-css-btn" class="btn xs btn-chrome-tonal" type="button">复制全量 CSS</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <svg width="80" height="80" viewBox="0 0 64 64" aria-label="Logo">
+        <rect width="64" height="64" rx="16" fill="#006874" />
+        <path d="M16 44 L26 20 L34 36 L42 22 L48 44" fill="none" stroke="#9EEFFD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="46" cy="18" r="6" fill="#F7B2DF" />
+      </svg>
+      <div>
+        <div class="hero-badges">
+          <span class="badge badge-chrome">全页面统一中性 Surface</span>
+          <span class="badge badge-chrome">导航高亮：Chrome 青蓝</span>
+          <span class="badge badge-content">内容高亮：Content 洋红</span>
+        </div>
+        <h1>MD34VUE Material Design 3 视觉规范手册</h1>
+        <p>除全页面保留统一中性 Surface 外，其余排版、圆角、海拔、动效、Material Symbols Rounded 图标与全部 34 个组件均严格遵循 <span class="mono">m3.material.io/styles</span> 与 <span class="mono">m3.material.io/components</span> 官方规范。</p>
+      </div>
+    </section>
+
+    <!-- 1. WYSIWYG Unified-Background AppShell -->
+    <section id="wysiwyg-section">
+      <div class="section-head">
+        <div>
+          <h2>1. 控制台实景还原（统一 Surface + 双色域强调 + Material Symbols）</h2>
+          <p>侧栏激活胶囊与顶栏余额使用 Chrome 青蓝，主区统计卡片（M3 Elevated Card 12dp）与筛选按钮使用 Content 洋红。</p>
+        </div>
+      </div>
+
+      <div class="wysiwyg-shell" id="wysiwyg-shell">
+        <div class="wysiwyg-topbar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="toggle-rail-btn" class="icon-btn standard" type="button" title="收起/展开侧栏">
+              <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <strong style="font-size:15px;">Oproxy · 管理控制台</strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="badge badge-chrome mono">账户余额 ¥4582.62</span>
+            <button id="lang-btn" class="btn xs btn-chrome-tonal" type="button">
+              <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h10M10 5v3c0 4-2 7-5 9"/><path d="M7 12c1.5 2 3.5 3.5 5 4.5M14 19l3-8 3 8M15 16h4"/></svg>
+              <span>ZH</span>
+              <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <aside class="wysiwyg-rail">
+          <button class="rail-item active" type="button" data-page="仪表盘">
+            <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>
+            <span class="rail-label">仪表盘</span>
+          </button>
+          <button class="rail-item" type="button" data-page="运维监控">
+            <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 7-8"/><path d="M15 8h4v4"/></svg>
+            <span class="rail-label">运维监控</span>
+          </button>
+          <button class="rail-item" type="button" data-page="用户管理">
+            <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 1.5 4.5 4"/></svg>
+            <span class="rail-label">用户管理</span>
+          </button>
+          <button class="rail-item" type="button" data-page="渠道定价">
+            <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span class="rail-label">渠道定价</span>
+          </button>
+        </aside>
+
+        <div class="wysiwyg-main">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div class="card-sub">MdPageHeader · 系统概览与统计数据</div>
+              <h3 id="page-title" style="font-size:22px; font-weight:400; line-height:28px;">仪表盘</h3>
+            </div>
+            <div class="chip-row" id="time-chips">
+              <button class="chip" type="button" data-t="90m">90m</button>
+              <button class="chip active has-icon" type="button" data-t="24h">
+                <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>24h
+              </button>
+              <button class="chip" type="button" data-t="7d">7d</button>
+              <button class="btn xs btn-filled demo-toast" type="button" data-msg="已刷新统计数据">
+                <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>刷新
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="stat-card">
+              <div class="card-sub">API 密钥</div>
+              <div class="stat-val"><span class="stat-icon"><svg class="m3-icon s18 filled" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M18 12v3M15 12v2"/></svg></span><span class="mono">560</span></div>
+              <div class="card-sub" style="color:var(--md34-success);">555 启用</div>
+            </div>
+            <div class="stat-card">
+              <div class="card-sub">今日请求</div>
+              <div class="stat-val"><span class="stat-icon"><svg class="m3-icon s18 filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="3.5" height="8" rx="1"/><rect x="10.2" y="6" width="3.5" height="14" rx="1"/><rect x="16.5" y="9" width="3.5" height="11" rx="1"/></svg></span><span class="mono">1824</span></div>
+              <div class="card-sub">总计 767,187</div>
+            </div>
+            <div class="stat-card">
+              <div class="card-sub">今日 Token</div>
+              <div class="stat-val"><span class="stat-icon"><svg class="m3-icon s18 filled" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="mono">118.16M</span></div>
+              <div class="card-sub">实际 ¥23.78</div>
+            </div>
+            <div class="stat-card">
+              <div class="card-sub">平均响应</div>
+              <div class="stat-val"><span class="stat-icon"><svg class="m3-icon s18 filled" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="mono">13.63s</span></div>
+              <div class="card-sub">10 活跃用户</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="wysiwyg-right-rail">
+          <button class="icon-btn standard demo-toast" type="button" data-msg="返回首页"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg></button>
+          <button class="icon-btn standard demo-toast" type="button" data-msg="通知中心"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v3.5z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></button>
+          <button class="icon-btn standard" id="mini-theme-btn" type="button" title="明暗切换"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Full Color System -->
+    <section id="color-section">
+      <div class="section-head">
+        <div>
+          <h2>2. 全量 M3 色彩角色（点击色卡复制 Hex）</h2>
+          <p>补全全部 5 级 Surface Container、dim/bright、outline/outline-variant、inverse、scrim/shadow 及 Fixed 不变色阶。</p>
+        </div>
+        <div class="chip-row" id="swatch-tabs">
+          <button class="chip active" type="button" data-sw="surface">统一中性 Surface &amp; Inverse (16)</button>
+          <button class="chip" type="button" data-sw="content">Content 洋红 Accent &amp; Fixed (12)</button>
+          <button class="chip" type="button" data-sw="chrome">Chrome 青蓝 Accent &amp; Fixed (12)</button>
+          <button class="chip" type="button" data-sw="semantic">全局语义色 (8)</button>
+        </div>
+      </div>
+      <div id="swatch-container"></div>
+    </section>
+
+    <!-- 3. Complete Styles -->
+    <section id="styles-section">
+      <div class="section-head">
+        <div>
+          <h2>3. 完整 M3 Styles（15 档字阶 · 10 级圆角 · 海拔 · Material Symbols · 动效）</h2>
+          <p>严格对标 m3.material.io/styles，支持切换 Emphasized 字重与 Material Symbols Rounded FILL 0/1 状态。</p>
+        </div>
+        <button id="toggle-emph-btn" class="btn xs btn-tonal" type="button">切换 Emphasized 强调字重</button>
+      </div>
+
+      <div class="type-grid" style="margin-bottom: 16px;">
+        <div class="card" id="type-col-1"></div>
+        <div class="card" id="type-col-2"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">10 级圆角刻度（点击复制 CSS 变量）</div>
+        <div class="shape-list" id="shape-list">
+          <button class="shape-box" type="button" data-tok="--md34-shape-none: 0px;" style="border-radius:0px;">None · 0dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-xs: 4px;" style="border-radius:4px;">XS · 4dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-sm: 8px;" style="border-radius:8px;">SM · 8dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-md: 12px;" style="border-radius:12px;">MD · 12dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-lg: 16px;" style="border-radius:16px;">LG · 16dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-lg-inc: 20px;" style="border-radius:20px;">LG+ · 20dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-xl: 28px;" style="border-radius:28px;">XL · 28dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-xl-inc: 32px;" style="border-radius:32px;">XL+ · 32dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-xxl: 48px;" style="border-radius:48px;">XXL · 48dp</button>
+          <button class="shape-box" type="button" data-tok="--md34-shape-full: 9999px;" style="border-radius:999px;">Full · 999</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">Elevation 海拔 0–5 &amp; State Layers（Hover 8% · Focus 10% · Pressed 10% · Dragged 16% · 48dp 热区）</div>
+        <div class="elev-grid" id="elev-grid" style="margin-top:12px;">
+          <button class="elev-card" type="button" data-elev="0" style="background:var(--md34-surface); box-shadow:var(--md34-elevation-0);"><strong>Level 0 · 0dp</strong><div class="card-sub">Tabs / Rail / Filled Card</div></button>
+          <button class="elev-card" type="button" data-elev="1" style="background:var(--md34-surface-low); box-shadow:var(--md34-elevation-1);"><strong>Level 1 · 1dp</strong><div class="card-sub">Elevated Card / SideSheet</div></button>
+          <button class="elev-card" type="button" data-elev="2" style="background:var(--md34-surface-default); box-shadow:var(--md34-elevation-2);"><strong>Level 2 · 3dp</strong><div class="card-sub">Menu / Rich Tooltip</div></button>
+          <button class="elev-card" type="button" data-elev="3" style="background:var(--md34-surface-high); box-shadow:var(--md34-elevation-3);"><strong>Level 3 · 6dp</strong><div class="card-sub">Dialog / Search / Date</div></button>
+          <button class="elev-card" type="button" data-elev="4" style="background:var(--md34-surface-high); box-shadow:var(--md34-elevation-4);"><strong>Level 4 · 8dp</strong><div class="card-sub">Level 3 悬停抬升</div></button>
+          <button class="elev-card" type="button" data-elev="5" style="background:var(--md34-surface-highest); box-shadow:var(--md34-elevation-5);"><strong>Level 5 · 12dp</strong><div class="card-sub">拖拽态 (Dragged)</div></button>
+        </div>
+      </div>
+
+      <div class="type-grid">
+        <div class="card">
+          <div class="card-title">Icons · Material Symbols Rounded（FILL 0 ↔ FILL 1）</div>
+          <div class="card-sub">全库统一使用 Google Material Symbols Rounded，暗色模式自动应用 GRAD -25；点击切换 FILL：</div>
+          <div class="chip-row" id="icon-fill-row" style="margin-top:14px;">
+            <button class="chip active has-icon" type="button" data-icon="dashboard" data-iname="仪表盘">
+              <svg class="m3-icon s18 filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>仪表盘 (FILL 1)
+            </button>
+            <button class="chip has-icon" type="button" data-icon="dns" data-iname="节点">
+              <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg>节点 (FILL 0)
+            </button>
+            <button class="chip has-icon" type="button" data-icon="settings" data-iname="设置">
+              <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M4.2 7.5l2.2 1.2M17.6 15.3l2.2 1.2M4.2 16.5l2.2-1.2M17.6 8.7l2.2-1.2"/></svg>设置 (FILL 0)
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div class="card-title">Motion Physics（Spring 预设对比）</div>
+              <div class="card-sub">Expressive Spatial (500ms) / Effects (150ms) / Standard (500ms)</div>
+            </div>
+            <button id="play-motion-btn" class="btn xs btn-filled" type="button">播放对比</button>
+          </div>
+          <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+            <div class="motion-track"><div id="puck-es" class="motion-puck"></div></div>
+            <div class="motion-track"><div id="puck-ee" class="motion-puck" style="background:var(--md34-tertiary);"></div></div>
+            <div class="motion-track"><div id="puck-ss" class="motion-puck" style="background:var(--md34-secondary);"></div></div>
+            <div class="motion-track"><div id="puck-lin" class="motion-puck" style="background:var(--md34-outline);"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Complete 34 Components Interactive Playground -->
+    <section id="components-section">
+      <div class="section-head">
+        <div>
+          <h2>4. 标准 Material Design 3 组件实景工坊</h2>
+          <p>严格遵循 m3.material.io/components 的结构、圆角、高度与状态层规范。</p>
+        </div>
+      </div>
+
+      <div class="md3-grid">
+        <!-- Actions -->
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card-title">Actions（Buttons · Icon Buttons · Connected Group · Split）</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button class="btn btn-filled demo-toast" type="button" data-msg="Filled">Filled</button>
+            <button class="btn btn-tonal demo-toast" type="button" data-msg="Tonal">Tonal</button>
+            <button class="btn btn-elevated demo-toast" type="button" data-msg="Elevated (Level 1)">Elevated</button>
+            <button class="btn btn-outlined demo-toast" type="button" data-msg="Outlined">Outlined</button>
+            <button class="btn btn-text demo-toast" type="button" data-msg="Text">Text</button>
+            <button class="btn btn-danger demo-toast" type="button" data-msg="Error Tone">Danger</button>
+            <button class="btn xs btn-filled square demo-toast" type="button" data-msg="Square XS">Square</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <div class="connected-group" id="conn-grp">
+              <button class="conn-btn active" type="button" data-seg="日"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>日</button>
+              <button class="conn-btn" type="button" data-seg="周">周</button>
+              <button class="conn-btn" type="button" data-seg="月">月</button>
+            </div>
+            <div class="split-btn">
+              <button class="btn xs btn-filled demo-toast" type="button" data-msg="Split 主操作">部署</button>
+              <button class="btn xs btn-filled demo-toast" type="button" data-msg="Split 展开"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            </div>
+            <button class="icon-btn standard demo-toast" type="button" data-msg="Icon Standard"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M4.2 7.5l2.2 1.2M17.6 15.3l2.2 1.2M4.2 16.5l2.2-1.2M17.6 8.7l2.2-1.2"/></svg></button>
+            <button class="icon-btn filled demo-toast" type="button" data-msg="Icon Filled"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19"/></svg></button>
+            <button class="icon-btn tonal demo-toast" type="button" data-msg="Icon Tonal"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></button>
+            <button class="icon-btn outlined" id="icon-toggle-btn" type="button" title="Toggle"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 14.9 8.8 21.3 9.7 16.6 14.2 17.7 20.6 12 17.5 6.3 20.6 7.4 14.2 2.7 9.7 9.1 8.8"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Communication -->
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card-title">Communication（Badges · Progress · Snackbar · Tooltips）</div>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <div class="badge-anchor"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v3.5z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="badge-dot"></span></div>
+            <div class="badge-anchor"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span class="badge-count mono">99+</span></div>
+            <div class="spinner" title="Circular Progress"></div>
+            <div class="loading-morph" title="Expressive Loading"></div>
+            <span class="tooltip-plain">Plain Tooltip (24dp)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="pg-fill" style="width:68%;"></div><div class="progress-stop"></div></div>
+          <div class="tooltip-rich"><strong>Rich Tooltip（Level 2 · 12dp）</strong><div class="card-sub">使用 surface-container，支持标题、说明与交互操作。</div></div>
+          <div class="snackbar-demo">
+            <span>MdSnackbar · 已同步配置</span>
+            <button class="btn xs btn-text demo-toast" type="button" data-msg="已撤销" style="color:var(--md34-inverse-primary);">撤销</button>
+          </div>
+        </div>
+
+        <!-- Containment -->
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card-title">Containment（Cards 12dp · List · Divider · Dialog · SideSheet）</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+            <div class="m3-card-elevated"><strong>Elevated</strong><div class="card-sub">Level 1 · 无边框</div></div>
+            <div class="m3-card-filled"><strong>Filled</strong><div class="card-sub">Highest · 无边框</div></div>
+            <div class="m3-card-outlined"><strong>Outlined</strong><div class="card-sub">1px Variant</div></div>
+          </div>
+          <div class="m3-list">
+            <div class="m3-list-item">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg>
+                <div><strong>1-Line List (56dp)</strong><div class="card-sub">Supporting text</div></div>
+              </div>
+              <button id="open-dialog-btn" class="btn xs btn-tonal" type="button">弹窗</button>
+            </div>
+            <div class="m3-divider inset"></div>
+            <div class="m3-list-item">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                <div><strong>Inset Divider (16dp)</strong><div class="card-sub">outline-variant 1dp</div></div>
+              </div>
+              <button id="open-sheet-btn" class="btn xs btn-outlined" type="button">SideSheet</button>
+            </div>
+          </div>
+          <div class="md34-tabs" id="pg-tabs">
+            <button class="md34-tab active" type="button" data-t="Primary">Primary (48dp)</button>
+            <button class="md34-tab" type="button" data-t="Secondary">Secondary</button>
+          </div>
+        </div>
+
+        <!-- Selection & Menu & Date -->
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card-title">Selection（Switch · Slider · Checkbox · Radio · Chips · Menu · Date）</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px;">MdSwitch (52×32dp)</span>
+            <button id="pg-switch" class="m3-switch on" type="button" aria-label="开关"></button>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; font-size:13px; flex-wrap:wrap;">
+            <label style="display:inline-flex; gap:6px; align-items:center;"><input id="pg-indet" type="checkbox" style="width:18px;height:18px;accent-color:var(--md34-primary);" /> 半选</label>
+            <label style="display:inline-flex; gap:6px; align-items:center;"><input type="radio" name="r1" checked style="width:18px;height:18px;accent-color:var(--md34-primary);" /> 选项 1</label>
+            <label style="display:inline-flex; gap:6px; align-items:center;"><input type="radio" name="r1" style="width:18px;height:18px;accent-color:var(--md34-primary);" /> 选项 2</label>
+          </div>
+          <div>
+            <div class="card-sub">MdSlider：<span id="slider-val" class="mono">68%</span></div>
+            <input id="pg-slider" type="range" min="0" max="100" value="68" style="width:100%; accent-color:var(--md34-primary);" />
+          </div>
+          <div class="chip-row" id="pg-chips">
+            <button class="chip has-icon" type="button" data-c="Assist"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 3 5 13 11 13 10 21 19 11 13 11"/></svg>Assist</button>
+            <button class="chip active has-icon" type="button" data-c="Filter"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Filter</button>
+            <button class="chip has-icon" id="rm-chip" type="button">Input<svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button class="chip has-icon" type="button" data-c="Suggestion"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.8 1.8.8-1.8.8L19 20l-.8-1.8-1.8-.8 1.8-.8z"/></svg>Suggestion</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="menu-wrap">
+              <button id="menu-trigger" class="btn xs btn-outlined" type="button">MdMenu <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+              <div id="m3-menu" class="m3-menu">
+                <button class="m3-menu-item demo-toast" type="button" data-msg="Menu: 编辑"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16z"/></svg>编辑配置</button>
+                <button class="m3-menu-item demo-toast" type="button" data-msg="Menu: 复制"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>复制节点</button>
+                <button class="m3-menu-item demo-toast" type="button" data-msg="Menu: 删除" style="color:var(--md34-error);"><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>删除实例</button>
+              </div>
+            </div>
+            <button class="btn xs btn-tonal demo-toast" type="button" data-msg="MdDateRangeField: 近24小时">
+              <svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>近 24 小时
+            </button>
+          </div>
+        </div>
+
+        <!-- Inputs -->
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card-title">Text Inputs（MdTextField · MdTextArea · MdSelect · MdSearchField）</div>
+          <div class="field-filled">
+            <label for="in-text" style="font-size:12px; color:var(--md34-on-surface-variant);">MdTextField Filled (56dp)</label>
+            <input id="in-text" type="text" value="10.144.0.10" />
+          </div>
+          <div class="field-outlined">
+            <label for="in-select" style="font-size:12px; color:var(--md34-on-surface-variant);">MdSelect (56dp Outlined)</label>
+            <select id="in-select">
+              <option>gpt-6.1-sol (默认)</option>
+              <option>gpt-6.2-astra</option>
+            </select>
+          </div>
+          <div class="field-outlined" style="min-height:76px;">
+            <label for="in-area" style="font-size:12px; color:var(--md34-on-surface-variant);">MdTextArea</label>
+            <textarea id="in-area" rows="2">备注说明文本...</textarea>
+          </div>
+          <div class="search-bar">
+            <svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="audit-search" type="text" placeholder="MdSearchField (56dp Full) — 搜索下方 34 个组件..." />
+          </div>
+        </div>
+
+        <!-- Empty & Skeleton & Pagination -->
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card-title">States（MdEmptyState · MdSkeleton · MdPagination）</div>
+          <div style="text-align:center; padding:14px; border:1px dashed var(--md34-outline-variant); border-radius:12px;">
+            <span class="material-symbols-rounded icon-48" style="color:var(--md34-on-surface-variant);">inbox</span>
+            <div style="font-size:16px; font-weight:500;">MdEmptyState · 暂无告警记录</div>
+            <div class="card-sub">48dp 图标 + Title Medium + Body Medium</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="card-sub">MdSkeleton（surface-container-highest 脉冲）</div>
+            <div class="skeleton-line" style="width:75%;"></div>
+            <div class="skeleton-line" style="width:50%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
+            <span class="card-sub mono">1–10 / 34</span>
+            <div class="topbar-actions">
+              <button class="icon-btn standard demo-toast" type="button" data-msg="上一页"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button class="icon-btn tonal demo-toast" type="button" data-msg="第 1 页">1</button>
+              <button class="icon-btn standard demo-toast" type="button" data-msg="下一页"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 34 Components Audit Table -->
+    <section id="audit-section">
+      <div class="section-head">
+        <div>
+          <h2>5. 全部 34 个组件重定义清单</h2>
+          <p>按分类筛选或使用上方搜索框过滤。</p>
+        </div>
+        <div class="chip-row" id="audit-cats">
+          <button class="chip active" type="button" data-cat="all">全部 (34)</button>
+          <button class="chip" type="button" data-cat="Actions">Actions (3)</button>
+          <button class="chip" type="button" data-cat="Communication">Communication (4)</button>
+          <button class="chip" type="button" data-cat="Containment">Containment (6)</button>
+          <button class="chip" type="button" data-cat="Navigation">Navigation (3)</button>
+          <button class="chip" type="button" data-cat="Selection">Selection (7)</button>
+          <button class="chip" type="button" data-cat="Inputs">Inputs (4)</button>
+          <button class="chip" type="button" data-cat="Admin">Admin (7)</button>
+        </div>
+      </div>
+
+      <div class="data-table-shell">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>组件名</th><th>分类</th><th>M3 映射</th><th>当前主要偏差</th><th>重定义规范目标</th></tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Chart Styles -->
+    <section id="charts-section">
+      <div class="section-head">
+        <div>
+          <h2>6. 图表与数据可视化样式（折线 · 饼图 · 柱状 · 进度条）</h2>
+          <p>配套 24 色明暗自适应色板（--md34-chart-series-1..24），统一网格虚线、圆角柱条与毛玻璃悬浮提示。</p>
+        </div>
+        <button id="copy-chart-css-btn" class="btn xs btn-tonal" type="button">复制图表 CSS 变量</button>
+      </div>
+
+      <div class="chart-grid">
+        <!-- Line / Area Chart -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <div class="card-title">折线与面积图 · Token 使用趋势</div>
+              <div class="card-sub">2.25px 圆角描边 + 渐变填充 + 悬停节点读数</div>
+            </div>
+            <span class="badge mono" id="chart-line-readout">Now: 42.8M</span>
+          </div>
+          <div class="chart-box">
+            <svg viewBox="0 0 420 155" width="100%" height="155" role="img" aria-label="折线面积图">
+              <defs>
+                <linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--md34-chart-1)" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="var(--md34-chart-1)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="20" y1="25" x2="400" y2="25" stroke="var(--md34-chart-grid)" stroke-dasharray="4 4"/>
+              <line x1="20" y1="68" x2="400" y2="68" stroke="var(--md34-chart-grid)" stroke-dasharray="4 4"/>
+              <line x1="20" y1="112" x2="400" y2="112" stroke="var(--md34-chart-grid)" stroke-dasharray="4 4"/>
+              <line x1="20" y1="138" x2="400" y2="138" stroke="var(--md34-outline-variant)"/>
+              <path d="M20,118 C80,104 125,52 185,68 C245,84 295,34 350,48 C375,54 390,32 400,36 L400,138 L20,138 Z" fill="url(#cg1)"/>
+              <path d="M20,118 C80,104 125,52 185,68 C245,84 295,34 350,48 C375,54 390,32 400,36" fill="none" stroke="var(--md34-chart-1)" stroke-width="2.25" stroke-linecap="round"/>
+              <path d="M20,126 C80,120 125,94 185,102 C245,110 295,78 350,84 C375,86 390,68 400,72" fill="none" stroke="var(--md34-chart-2)" stroke-width="2.25" stroke-linecap="round" stroke-dasharray="5 4"/>
+              <circle class="c-pt" cx="185" cy="68" r="5" fill="var(--md34-chart-1)" data-val="12:00 · 28.4M" style="cursor:pointer"/>
+              <circle class="c-pt" cx="295" cy="48" r="5" fill="var(--md34-chart-1)" data-val="18:00 · 38.1M" style="cursor:pointer"/>
+              <circle class="c-pt" cx="400" cy="36" r="5" fill="var(--md34-chart-1)" data-val="Now · 42.8M" style="cursor:pointer"/>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span><i class="chart-dot" style="background:var(--md34-chart-1);"></i>Input (Series 1)</span>
+            <span><i class="chart-dot" style="background:var(--md34-chart-2);"></i>Cache Read 虚线 (Series 2)</span>
+          </div>
+        </div>
+
+        <!-- Pie / Donut Chart -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <div class="card-title">环形 / 饼图 · 模型请求分布</div>
+              <div class="card-sub">点击扇区切换高亮，中心等宽字体展示汇总</div>
+            </div>
+            <span class="badge mono" id="donut-readout">全部 · 100%</span>
+          </div>
+          <div class="chart-box" style="display:flex; align-items:center; justify-content:space-around; gap:14px; flex-wrap:wrap;">
+            <svg width="142" height="142" viewBox="0 0 160 160" role="img" aria-label="环形饼图">
+              <circle cx="80" cy="80" r="58" fill="none" stroke="var(--md34-surface-highest)" stroke-width="18"/>
+              <circle class="d-seg" data-d="gpt-6.1-sol · 48%" cx="80" cy="80" r="58" fill="none" stroke="var(--md34-chart-1)" stroke-width="18" stroke-dasharray="175 365" stroke-dashoffset="0" transform="rotate(-90 80 80)" style="cursor:pointer"/>
+              <circle class="d-seg" data-d="gpt-6.2-sol · 26%" cx="80" cy="80" r="58" fill="none" stroke="var(--md34-chart-3)" stroke-width="18" stroke-dasharray="95 365" stroke-dashoffset="-178" transform="rotate(-90 80 80)" style="cursor:pointer"/>
+              <circle class="d-seg" data-d="gpt-6-astra · 16%" cx="80" cy="80" r="58" fill="none" stroke="var(--md34-chart-2)" stroke-width="18" stroke-dasharray="58 365" stroke-dashoffset="-276" transform="rotate(-90 80 80)" style="cursor:pointer"/>
+              <circle class="d-seg" data-d="其他模型 · 10%" cx="80" cy="80" r="58" fill="none" stroke="var(--md34-chart-4)" stroke-width="18" stroke-dasharray="32 365" stroke-dashoffset="-336" transform="rotate(-90 80 80)" style="cursor:pointer"/>
+              <text x="80" y="76" text-anchor="middle" fill="var(--md34-on-surface)" font-size="18" font-weight="700" class="mono">2,805</text>
+              <text x="80" y="95" text-anchor="middle" fill="var(--md34-on-surface-variant)" font-size="11">总请求</text>
+            </svg>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+              <span><i class="chart-dot" style="background:var(--md34-chart-1);"></i>gpt-6.1-sol (48%)</span>
+              <span><i class="chart-dot" style="background:var(--md34-chart-3);"></i>gpt-6.2-sol (26%)</span>
+              <span><i class="chart-dot" style="background:var(--md34-chart-2);"></i>gpt-6-astra (16%)</span>
+              <span><i class="chart-dot" style="background:var(--md34-chart-4);"></i>其他模型 (10%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <div class="card-title">柱状图 · 渠道配额与 80% 警戒线</div>
+              <div class="card-sub">4px 圆角柱条 + 语义色预警阈值虚线</div>
+            </div>
+            <span class="status-pill status-warn mono">80% 阈值</span>
+          </div>
+          <div class="chart-box">
+            <svg viewBox="0 0 420 140" width="100%" height="140" role="img" aria-label="水平柱状图">
+              <line x1="336" y1="6" x2="336" y2="132" stroke="var(--md34-warning)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="8" y="30" fill="var(--md34-on-surface)" font-size="12" class="mono">us-east-01</text>
+              <rect x="108" y="18" width="280" height="14" rx="4" fill="var(--md34-surface-highest)"/>
+              <rect x="108" y="18" width="146" height="14" rx="4" fill="var(--md34-chart-1)"/>
+              <text x="396" y="29" text-anchor="end" fill="var(--md34-on-surface-variant)" font-size="11" class="mono">52%</text>
+
+              <text x="8" y="64" fill="var(--md34-on-surface)" font-size="12" class="mono">sg-edge-02</text>
+              <rect x="108" y="52" width="280" height="14" rx="4" fill="var(--md34-surface-highest)"/>
+              <rect x="108" y="52" width="204" height="14" rx="4" fill="var(--md34-chart-2)"/>
+              <text x="396" y="63" text-anchor="end" fill="var(--md34-on-surface-variant)" font-size="11" class="mono">73%</text>
+
+              <text x="8" y="98" fill="var(--md34-on-surface)" font-size="12" class="mono">jp-node-03</text>
+              <rect x="108" y="86" width="280" height="14" rx="4" fill="var(--md34-surface-highest)"/>
+              <rect x="108" y="86" width="248" height="14" rx="4" fill="var(--md34-chart-4)"/>
+              <text x="396" y="97" text-anchor="end" fill="var(--md34-warning)" font-size="11" class="mono">89%</text>
+
+              <text x="8" y="130" fill="var(--md34-on-surface)" font-size="12" class="mono">eu-west-04</text>
+              <rect x="108" y="118" width="280" height="14" rx="4" fill="var(--md34-surface-highest)"/>
+              <rect x="108" y="118" width="95" height="14" rx="4" fill="var(--md34-chart-3)"/>
+              <text x="396" y="129" text-anchor="end" fill="var(--md34-on-surface-variant)" font-size="11" class="mono">34%</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Segmented & Multi-State Progress Bars -->
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <div class="card-title">多段进度条与状态分布条（Chart Progress）</div>
+            <div class="card-sub">用于缓存命中率、多状态账号占比与实时吞吐进度展示</div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <span>分段占比进度条（正常 68% / 警告 20% / 异常 12%）</span>
+              <span class="mono">100%</span>
+            </div>
+            <div class="seg-progress">
+              <span style="width:68%; background:var(--md34-chart-3);"></span>
+              <span style="width:20%; background:var(--md34-chart-4);"></span>
+              <span style="width:12%; background:var(--md34-chart-8);"></span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <span>Cache Hit Rate（M3 线性 + Stop Indicator）</span>
+              <span class="mono">74%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:74%; background:var(--md34-chart-1);"></div><div class="progress-stop" style="background:var(--md34-chart-1);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <span>内容域预算消耗（Content Magenta）</span>
+              <span class="mono">58%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:58%; background:var(--md34-chart-2);"></div><div class="progress-stop" style="background:var(--md34-chart-2);"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog & SideSheet -->
+  <div id="m3-dialog-scrim" class="md3-scrim" role="dialog" aria-modal="true">
+    <div class="md3-dialog">
+      <h3 style="font-size:24px; font-weight:400;">MdDialog · 28dp + 32% Scrim</h3>
+      <p class="card-sub" style="font-size:14px;">严格使用 Surface Container High + Level 3 投影 + 28dp 圆角，无多余外边框。</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="close-dlg" class="btn btn-text" type="button">取消</button>
+        <button id="ok-dlg" class="btn btn-filled" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="m3-sheet-scrim" class="md3-sheet-scrim" role="dialog" aria-modal="true">
+    <div class="md3-side-sheet">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:22px; font-weight:400;">MdSideSheet · 400dp</h3>
+          <button id="close-sh-x" class="icon-btn standard" type="button"><svg class="m3-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <p class="card-sub" style="font-size:14px;">最大宽度 400dp，Modal 模式使用 Level 1 + 32% Scrim + 底部 72dp 操作区。</p>
+      </div>
+      <button id="close-sh-btn" class="btn btn-tonal" type="button" style="width:100%;">完成</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SWATCHES = {
+      surface: [
+        { k: "surface", n: "Surface (统一底色)", l: "#F6F6F8", ol: "#18181D", d: "#121216", od: "#ECECF1" },
+        { k: "surface-dim", n: "Surface Dim", l: "#DCDCE0", ol: "#18181D", d: "#0E0E12", od: "#ECECF1" },
+        { k: "surface-bright", n: "Surface Bright", l: "#FFFFFF", ol: "#18181D", d: "#2B2B33", od: "#ECECF1" },
+        { k: "surface-container-lowest", n: "Container Lowest", l: "#FFFFFF", ol: "#18181D", d: "#0B0B0F", od: "#ECECF1" },
+        { k: "surface-container-low", n: "Container Low (卡片)", l: "#F0F0F4", ol: "#18181D", d: "#18181D", od: "#ECECF1" },
+        { k: "surface-container", n: "Container Default", l: "#EAEAEF", ol: "#18181D", d: "#1E1E24", od: "#ECECF1" },
+        { k: "surface-container-high", n: "Container High", l: "#E4E4EA", ol: "#18181D", d: "#26262E", od: "#ECECF1" },
+        { k: "surface-container-highest", n: "Container Highest", l: "#DDDDE4", ol: "#18181D", d: "#30303A", od: "#ECECF1" },
+        { k: "on-surface", n: "On Surface", l: "#18181D", ol: "#FFFFFF", d: "#ECECF1", od: "#121216" },
+        { k: "on-surface-variant", n: "On Surface Variant", l: "#4A4A55", ol: "#FFFFFF", d: "#A8A8B3", od: "#121216" },
+        { k: "outline", n: "Outline (3:1 边框)", l: "#767684", ol: "#FFFFFF", d: "#7C7C88", od: "#FFFFFF" },
+        { k: "outline-variant", n: "Outline Variant (分割线)", l: "#C9C9D4", ol: "#18181D", d: "#32323C", od: "#ECECF1" },
+        { k: "inverse-surface", n: "Inverse Surface", l: "#2D2D35", ol: "#F2F2F6", d: "#ECECF1", od: "#1C1C22" },
+        { k: "inverse-on-surface", n: "Inverse On Surface", l: "#F2F2F6", ol: "#18181D", d: "#1C1C22", od: "#ECECF1" },
+        { k: "scrim", n: "Scrim (32% 遮罩)", l: "#000000", ol: "#FFFFFF", d: "#000000", od: "#FFFFFF" },
+        { k: "shadow", n: "Shadow", l: "#000000", ol: "#FFFFFF", d: "#000000", od: "#FFFFFF" }
+      ],
+      content: [
+        { k: "primary", n: "Primary", l: "#844C73", ol: "#FFFFFF", d: "#F7B2DF", od: "#4F1E43" },
+        { k: "on-primary", n: "On Primary", l: "#FFFFFF", ol: "#201A1E", d: "#4F1E43", od: "#FFD7EF" },
+        { k: "primary-container", n: "Primary Container", l: "#FFD7EF", ol: "#69345A", d: "#5C294E", od: "#FFD7EF" },
+        { k: "on-primary-container", n: "On Primary Container", l: "#69345A", ol: "#FFFFFF", d: "#FFD7EF", od: "#4F1E43" },
+        { k: "secondary", n: "Secondary", l: "#705766", ol: "#FFFFFF", d: "#DDBECF", od: "#3F2A38" },
+        { k: "secondary-container", n: "Secondary Container", l: "#FADAEC", ol: "#57404E", d: "#493141", od: "#FADAEC" },
+        { k: "tertiary", n: "Tertiary", l: "#815340", ol: "#FFFFFF", d: "#F5B9A1", od: "#4B2716" },
+        { k: "tertiary-container", n: "Tertiary Container", l: "#FFDBCD", ol: "#663C2A", d: "#663C2A", od: "#FFDBCD" },
+        { k: "inverse-primary", n: "Inverse Primary", l: "#F7B2DF", ol: "#4F1E43", d: "#844C73", od: "#FFFFFF" },
+        { k: "primary-fixed", n: "Primary Fixed", l: "#FFD7EF", ol: "#360B2B", d: "#FFD7EF", od: "#360B2B" },
+        { k: "primary-fixed-dim", n: "Primary Fixed Dim", l: "#F7B2DF", ol: "#360B2B", d: "#F7B2DF", od: "#360B2B" },
+        { k: "on-primary-fixed", n: "On Primary Fixed", l: "#360B2B", ol: "#FFFFFF", d: "#360B2B", od: "#FFFFFF" }
+      ],
+      chrome: [
+        { k: "primary", n: "Primary", l: "#006874", ol: "#FFFFFF", d: "#82D3E0", od: "#00363D" },
+        { k: "on-primary", n: "On Primary", l: "#FFFFFF", ol: "#171D1E", d: "#00363D", od: "#9EEFFD" },
+        { k: "primary-container", n: "Primary Container", l: "#9EEFFD", ol: "#004F58", d: "#004F58", od: "#9EEFFD" },
+        { k: "on-primary-container", n: "On Primary Container", l: "#004F58", ol: "#FFFFFF", d: "#9EEFFD", od: "#00363D" },
+        { k: "secondary", n: "Secondary", l: "#4A6267", ol: "#FFFFFF", d: "#B1CBD0", od: "#1C3438" },
+        { k: "secondary-container", n: "Secondary Container", l: "#CDE7EC", ol: "#334B4F", d: "#203D42", od: "#CDE7EC" },
+        { k: "tertiary", n: "Tertiary", l: "#525E7D", ol: "#FFFFFF", d: "#BAC6EA", od: "#24304D" },
+        { k: "tertiary-container", n: "Tertiary Container", l: "#DAE2FF", ol: "#3B4664", d: "#3B4664", od: "#DAE2FF" },
+        { k: "inverse-primary", n: "Inverse Primary", l: "#82D3E0", ol: "#00363D", d: "#006874", od: "#FFFFFF" },
+        { k: "primary-fixed", n: "Primary Fixed", l: "#9EEFFD", ol: "#001F24", d: "#9EEFFD", od: "#001F24" },
+        { k: "primary-fixed-dim", n: "Primary Fixed Dim", l: "#82D3E0", ol: "#001F24", d: "#82D3E0", od: "#001F24" },
+        { k: "on-primary-fixed", n: "On Primary Fixed", l: "#001F24", ol: "#FFFFFF", d: "#001F24", od: "#FFFFFF" }
+      ],
+      semantic: [
+        { k: "error", n: "Error (M3)", l: "#BA1A1A", ol: "#FFFFFF", d: "#FFB4AB", od: "#690005" },
+        { k: "on-error", n: "On Error", l: "#FFFFFF", ol: "#201A1E", d: "#690005", od: "#FFDAD6" },
+        { k: "error-container", n: "Error Container", l: "#FFDAD6", ol: "#93000A", d: "#7A1219", od: "#FFDAD6" },
+        { k: "on-error-container", n: "On Error Container", l: "#93000A", ol: "#FFFFFF", d: "#FFDAD6", od: "#690005" },
+        { k: "success", n: "Success (扩展)", l: "#35BD9A", ol: "#002117", d: "#6EE7B7", od: "#003828" },
+        { k: "success-container", n: "Success Container", l: "#C9EEE4", ol: "#082D23", d: "#0D3E31", od: "#C9EEE4" },
+        { k: "warning", n: "Warning (扩展)", l: "#E8A11F", ol: "#2C1B00", d: "#FCD34D", od: "#451A03" },
+        { k: "warning-container", n: "Warning Container", l: "#F8DDA3", ol: "#2C1B00", d: "#4E3407", od: "#F8DDA3" }
+      ]
+    };
+
+    const TYPE_ROLES = [
+      { n: "Display Large", s: 57, lh: 64, w: 400, ew: 500, tr: "-0.25" },
+      { n: "Display Medium", s: 45, lh: 52, w: 400, ew: 500, tr: "0" },
+      { n: "Display Small", s: 36, lh: 44, w: 400, ew: 500, tr: "0" },
+      { n: "Headline Large", s: 32, lh: 40, w: 400, ew: 500, tr: "0" },
+      { n: "Headline Medium", s: 28, lh: 36, w: 400, ew: 500, tr: "0" },
+      { n: "Headline Small", s: 24, lh: 32, w: 400, ew: 500, tr: "0" },
+      { n: "Title Large", s: 22, lh: 28, w: 400, ew: 500, tr: "0" },
+      { n: "Title Medium", s: 16, lh: 24, w: 500, ew: 600, tr: "0.15" },
+      { n: "Title Small", s: 14, lh: 20, w: 500, ew: 600, tr: "0.1" },
+      { n: "Body Large", s: 16, lh: 24, w: 400, ew: 500, tr: "0.5" },
+      { n: "Body Medium", s: 14, lh: 20, w: 400, ew: 500, tr: "0.25" },
+      { n: "Body Small", s: 12, lh: 16, w: 400, ew: 500, tr: "0.4" },
+      { n: "Label Large", s: 14, lh: 20, w: 500, ew: 600, tr: "0.1" },
+      { n: "Label Medium", s: 12, lh: 16, w: 500, ew: 600, tr: "0.5" },
+      { n: "Label Small", s: 11, lh: 16, w: 500, ew: 600, tr: "0.5" }
+    ];
+
+    const COMPONENTS_34 = [
+      { name: "MdButton", cat: "Actions", m3: "Common buttons", gap: "字重 650、S 内边距 24px 偏大", target: "Label Large (500)、XS–XL、Round/Square 形变" },
+      { name: "MdIconButton", cat: "Actions", m3: "Icon buttons", gap: "缺 48dp 热区与宽度变体", target: "XS–XL 5 档 + 48×48dp 热区 + Toggle" },
+      { name: "MdSegmentedButton", cat: "Actions", m3: "Button groups (Connected)", gap: "外圆角 16px、M3 已废弃", target: "Connected Button Group (2dp 间距 + Full)" },
+      { name: "MdBadge", cat: "Communication", m3: "Badges", gap: "按 24px Tag 实现、secondary 错配", target: "Small 6dp 圆点 / Large 16dp 数字 + error" },
+      { name: "MdProgress", cat: "Communication", m3: "Progress & Loading", gap: "缺 Stop indicator 与 Loading 形态", target: "4dp 粗细 + Stop 圆点 + Loading indicator" },
+      { name: "MdSnackbar", cat: "Communication", m3: "Snackbar", gap: "误用 on-surface 与 16px 圆角", target: "inverse-surface + 4dp + Level 3 + 48/64dp" },
+      { name: "MdTooltip", cat: "Communication", m3: "Tooltips", gap: "Plain 未用 inverse、Rich 缺 Level 2", target: "Plain 24dp inverse；Rich 12dp + Level 2" },
+      { name: "MdCard", cat: "Containment", m3: "Cards", gap: "圆角误用 16px (large)", target: "12dp (medium) + Elevated/Filled/Outlined" },
+      { name: "MdStatCard", cat: "Containment", m3: "Cards 业务扩展", gap: "数值与趋势色混用旧变量", target: "继承 12dp Elevated Card + 统一中性底色" },
+      { name: "MdDialog", cat: "Containment", m3: "Dialogs", gap: "圆角 32px、多余边框、42% Scrim", target: "28dp + 无边框 + Level 3 + 32% Scrim" },
+      { name: "MdDivider", cat: "Containment", m3: "Divider", gap: "沿用 M2 middle 命名", target: "1dp outline-variant，full / inset / vertical" },
+      { name: "MdList", cat: "Containment", m3: "Lists", gap: "列表项误用 999px 胶囊圆角", target: "0dp 或 Contained 12dp；56/72/88dp" },
+      { name: "MdSideSheet", cat: "Containment", m3: "Side sheets", gap: "宽 420px 超标、42% Scrim", target: "最大宽 400dp + Level 1 + 32% Scrim" },
+      { name: "MdAppShell", cat: "Navigation", m3: "App bars & Nav rail", gap: "旧版分区染色、禁用态 0.48", target: "全页面统一中性底色 + 无边界分隔 + 青蓝导航强调 + 0.38 禁用" },
+      { name: "MdPageHeader", cat: "Navigation", m3: "App bar / Title", gap: "eyebrow 硬编码字号字重", target: "label-medium + headline-medium" },
+      { name: "MdTabs", cat: "Navigation", m3: "Tabs", gap: "底线用 outline 过重", target: "48/64dp + outline-variant + 3dp/2dp 指示条" },
+      { name: "MdCheckbox", cat: "Selection", m3: "Checkbox", gap: "缺 indeterminate、热区仅 40px", target: "18dp 框 + 40dp 状态层 + 48dp 热区" },
+      { name: "MdRadioGroup", cat: "Selection", m3: "Radio button", gap: "热区仅 40px", target: "20dp 圆环 + 40dp 状态层 + 48dp 热区" },
+      { name: "MdSwitch", cat: "Selection", m3: "Switch", gap: "滑块直径比例不精准", target: "52×32dp 轨道 + 16/24/28dp 滑块" },
+      { name: "MdSlider", cat: "Selection", m3: "Sliders", gap: "原生 range 简易样式", target: "4dp 竖条滑块 + 轨道 Gap + XS–XL" },
+      { name: "MdChip", cat: "Selection", m3: "Chips", gap: "高 36px 超标、字重 550", target: "32dp 高 + 8dp 圆角 + label-large" },
+      { name: "MdMenu", cat: "Selection", m3: "Menus", gap: "16px 圆角、多余边框、Level 3", target: "surface-container + Level 2 + 4dp + 48dp 项" },
+      { name: "MdDateRangeField", cat: "Selection", m3: "Date pickers", gap: "面板表面色与圆角未对齐", target: "surface-container-high + Level 3 + 16dp" },
+      { name: "MdTextField", cat: "Inputs", m3: "Text fields", gap: "未对齐 56dp 高度", target: "56dp 高 + Filled 4dp.top / Outlined" },
+      { name: "MdTextArea", cat: "Inputs", m3: "Text fields 多行", gap: "缺字数统计对齐", target: "继承 TextField + supporting/counter" },
+      { name: "MdSelect", cat: "Inputs", m3: "Text fields + Menu", gap: "触发器与下拉不统一", target: "复用 56dp TextField 与 4dp/Level 2 Menu" },
+      { name: "MdSearchField", cat: "Inputs", m3: "Search", gap: "高 48px 偏矮", target: "56dp Full 圆角 + surface-container-high" },
+      { name: "MdDataTable", cat: "Admin", m3: "M2 Data tables + M3", gap: "行高与字阶未标定", target: "表头 56dp / 行 52dp / 紧凑 40dp" },
+      { name: "MdTableToolbar", cat: "Admin", m3: "Toolbar", gap: "内边距未统一", target: "64dp 最小高 + title-large" },
+      { name: "MdBulkActionsBar", cat: "Admin", m3: "Contextual bar", gap: "选中背景未绑定容器色", target: "primary-container + 12dp 圆角" },
+      { name: "MdPagination", cat: "Admin", m3: "Data table footer", gap: "页码按钮未对齐 IconButton", target: "复用 IconButton + 48dp 热区" },
+      { name: "MdLanguageSwitcher", cat: "Admin", m3: "Button + Menu", gap: "触发器字重硬编码", target: "label-large + 复用 M3 Menu" },
+      { name: "MdEmptyState", cat: "Admin", m3: "Empty pattern", gap: "标题字号字重非标", target: "48dp 图标 + title-medium + body-medium" },
+      { name: "MdSkeleton", cat: "Admin", m3: "M3 Transitions", gap: "缺减弱动画降级", target: "surface-high/highest 脉冲 + reduced-motion" }
+    ];
+
+    let theme = "dark";
+    let scope = "content";
+    let swatchTab = "surface";
+    let isEmph = false;
+    let auditCat = "all";
+    let auditQ = "";
+    let toastTimer = null;
+
+    function showToast(m) {
+      const el = document.getElementById("toast");
+      el.textContent = m;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyText(t, m) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(() => showToast(m)).catch(() => fallbackCopy(t, m));
+      } else { fallbackCopy(t, m); }
+    }
+
+    function fallbackCopy(t, m) {
+      const ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(m); } catch (e) { showToast("复制失败"); }
+      document.body.removeChild(ta);
+    }
+
+    function renderSwatches() {
+      const box = document.getElementById("swatch-container");
+      const list = SWATCHES[swatchTab] || SWATCHES.surface;
+      const isDark = theme === "dark";
+      const prefix = swatchTab === "surface" || swatchTab === "semantic" ? "--md34" : `--md34-${swatchTab}`;
+      box.innerHTML = `<div class="swatch-grid">${list.map(i => {
+        const hex = isDark ? i.d : i.l;
+        const onHex = isDark ? i.od : i.ol;
+        return `<button class="swatch" type="button" data-hex="${hex}">
+          <div class="swatch-color" style="background:${hex}; color:${onHex};"><span class="mono">${hex}</span><span>复制</span></div>
+          <div class="swatch-meta"><span class="swatch-name">${i.n}</span><span class="swatch-hex mono">${prefix}-${i.k}</span></div>
+        </button>`;
+      }).join("")}</div>`;
+      box.querySelectorAll(".swatch").forEach(b => b.addEventListener("click", () => copyText(b.getAttribute("data-hex"), `已复制 ${b.getAttribute("data-hex")}`)));
+    }
+
+    function renderTypeScale() {
+      const c1 = document.getElementById("type-col-1");
+      const c2 = document.getElementById("type-col-2");
+      const row = r => {
+        const w = isEmph ? r.ew : r.w;
+        const dispSize = Math.min(r.s, 28);
+        return `<div class="type-row">
+          <span style="font-size:${dispSize}px; line-height:1.25; font-weight:${w};">${r.n}</span>
+          <span class="mono card-sub">${r.s}/${r.lh} · ${w} · ${r.tr}</span>
+        </div>`;
+      };
+      c1.innerHTML = `<div class="card-title" style="margin-bottom:8px;">Display / Headline / Title (8 档)</div>` + TYPE_ROLES.slice(0, 8).map(row).join("");
+      c2.innerHTML = `<div class="card-title" style="margin-bottom:8px;">Title Small / Body / Label (7 档)</div>` + TYPE_ROLES.slice(8).map(row).join("");
+    }
+
+    function renderAudit() {
+      const tb = document.getElementById("audit-tbody");
+      const q = auditQ.trim().toLowerCase();
+      const rows = COMPONENTS_34.filter(c => (auditCat === "all" || c.cat === auditCat) && (!q || c.name.toLowerCase().includes(q) || c.m3.toLowerCase().includes(q) || c.target.toLowerCase().includes(q)));
+      tb.innerHTML = rows.length ? rows.map(c => `<tr>
+        <td class="mono"><strong>${c.name}</strong></td>
+        <td><span class="badge">${c.cat}</span></td>
+        <td>${c.m3}</td>
+        <td style="color:var(--md34-error);">${c.gap}</td>
+        <td>${c.target}</td>
+      </tr>`).join("") : `<tr><td colspan="5" style="text-align:center; padding:20px;">无匹配组件</td></tr>`;
+    }
+
+    function toggleTheme() {
+      theme = theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("theme-toggle").textContent = theme === "dark" ? "切换亮色模式" : "切换暗色模式";
+      renderSwatches();
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+    document.getElementById("mini-theme-btn").addEventListener("click", toggleTheme);
+
+    document.getElementById("scope-toggle").addEventListener("click", () => {
+      scope = scope === "content" ? "chrome" : "content";
+      document.documentElement.setAttribute("data-scope", scope);
+      document.getElementById("scope-toggle").textContent = scope === "content" ? "交互主色：Content 洋红" : "交互主色：Chrome 青蓝";
+    });
+
+    document.getElementById("copy-css-btn").addEventListener("click", () => {
+      const dump = (k, d) => SWATCHES[k].map(i => `  --md34-${k === "surface" || k === "semantic" ? "" : k + "-"}${i.k}: ${d ? i.d : i.l};`).join("\n");
+      copyText(`:root {\n${dump("surface", false)}\n${dump("chrome", false)}\n${dump("content", false)}\n}\n[data-theme="dark"] {\n${dump("surface", true)}\n${dump("chrome", true)}\n${dump("content", true)}\n}`, "已复制统一背景双色域全量 CSS");
+    });
+
+    document.querySelectorAll("#swatch-tabs .chip").forEach(c => c.addEventListener("click", () => {
+      document.querySelectorAll("#swatch-tabs .chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      swatchTab = c.getAttribute("data-sw");
+      renderSwatches();
+    }));
+
+    document.getElementById("toggle-emph-btn").addEventListener("click", (e) => {
+      isEmph = !isEmph;
+      e.currentTarget.textContent = isEmph ? "恢复 Baseline 基础字重" : "切换 Emphasized 强调字重";
+      renderTypeScale();
+    });
+
+    document.querySelectorAll("#shape-list .shape-box").forEach(b => b.addEventListener("click", () => copyText(b.getAttribute("data-tok"), `已复制 ${b.getAttribute("data-tok")}`)));
+    document.querySelectorAll("#elev-grid .elev-card").forEach(c => c.addEventListener("click", () => copyText(`box-shadow: var(--md34-elevation-${c.getAttribute("data-elev")});`, `已复制 Level ${c.getAttribute("data-elev")}`)));
+
+    document.querySelectorAll("#icon-fill-row .chip").forEach(c => c.addEventListener("click", () => {
+      c.classList.toggle("active");
+      const f = c.classList.contains("active");
+      const iconName = c.getAttribute("data-icon");
+      const label = c.getAttribute("data-iname");
+      const svg = c.querySelector("svg"); svg.classList.toggle("filled", f); c.lastChild.textContent = `${label} (FILL ${f ? 1 : 0})`;
+    }));
+
+    let mOn = false;
+    document.getElementById("play-motion-btn").addEventListener("click", () => {
+      mOn = !mOn;
+      document.getElementById("puck-es").classList.toggle("run-es", mOn);
+      document.getElementById("puck-ee").classList.toggle("run-ee", mOn);
+      document.getElementById("puck-ss").classList.toggle("run-ss", mOn);
+      document.getElementById("puck-lin").classList.toggle("run-lin", mOn);
+    });
+
+    document.getElementById("toggle-rail-btn").addEventListener("click", () => document.getElementById("wysiwyg-shell").classList.toggle("collapsed"));
+    document.querySelectorAll(".wysiwyg-rail .rail-item").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".wysiwyg-rail .rail-item").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("page-title").textContent = b.getAttribute("data-page");
+    }));
+
+    let li = 0; const ls = ["ZH", "EN", "JA"];
+    document.getElementById("lang-btn").addEventListener("click", (e) => {
+      li = (li + 1) % 3;
+      e.currentTarget.innerHTML = `<svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h10M10 5v3c0 4-2 7-5 9"/><path d="M7 12c1.5 2 3.5 3.5 5 4.5M14 19l3-8 3 8M15 16h4"/></svg><span>${ls[li]}</span><svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>`;
+      showToast(`语言切换：${ls[li]}`);
+    });
+
+    document.querySelectorAll("#time-chips .chip").forEach(c => c.addEventListener("click", () => {
+      document.querySelectorAll("#time-chips .chip").forEach(x => {
+        x.classList.remove("active", "has-icon");
+        x.textContent = x.getAttribute("data-t");
+      });
+      c.classList.add("active", "has-icon");
+      c.innerHTML = `<svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>${c.getAttribute("data-t")}`;
+      showToast(`时间范围：${c.getAttribute("data-t")}`);
+    }));
+
+    document.querySelectorAll(".demo-toast").forEach(b => b.addEventListener("click", () => showToast(b.getAttribute("data-msg"))));
+    document.querySelectorAll("#conn-grp .conn-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#conn-grp .conn-btn").forEach(x => {
+        x.classList.remove("active");
+        x.textContent = x.getAttribute("data-seg");
+      });
+      b.classList.add("active");
+      b.innerHTML = `<svg class="m3-icon s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>${b.getAttribute("data-seg")}`;
+    }));
+    document.getElementById("icon-toggle-btn").addEventListener("click", e => e.currentTarget.classList.toggle("toggled"));
+
+    document.querySelectorAll("#pg-tabs .md34-tab").forEach(t => t.addEventListener("click", () => {
+      document.querySelectorAll("#pg-tabs .md34-tab").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+    }));
+
+    document.getElementById("pg-switch").addEventListener("click", e => e.currentTarget.classList.toggle("on"));
+    document.getElementById("pg-indet").indeterminate = true;
+    document.getElementById("pg-slider").addEventListener("input", e => {
+      document.getElementById("slider-val").textContent = `${e.target.value}%`;
+      document.getElementById("pg-fill").style.width = `${e.target.value}%`;
+    });
+
+    document.querySelectorAll("#pg-chips .chip").forEach(c => c.addEventListener("click", () => {
+      if (c.id === "rm-chip") { c.style.display = "none"; showToast("已移除 Input Chip"); }
+      else c.classList.toggle("active");
+    }));
+
+    const mBtn = document.getElementById("menu-trigger");
+    const mBox = document.getElementById("m3-menu");
+    mBtn.addEventListener("click", e => { e.stopPropagation(); mBox.classList.toggle("open"); });
+    document.addEventListener("click", () => mBox.classList.remove("open"));
+
+    document.getElementById("audit-search").addEventListener("input", e => { auditQ = e.target.value; renderAudit(); });
+    document.querySelectorAll("#audit-cats .chip").forEach(c => c.addEventListener("click", () => {
+      document.querySelectorAll("#audit-cats .chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      auditCat = c.getAttribute("data-cat");
+      renderAudit();
+    }));
+
+    const dlg = document.getElementById("m3-dialog-scrim");
+    document.getElementById("open-dialog-btn").addEventListener("click", () => dlg.classList.add("open"));
+    document.getElementById("close-dlg").addEventListener("click", () => dlg.classList.remove("open"));
+    document.getElementById("ok-dlg").addEventListener("click", () => { dlg.classList.remove("open"); showToast("已确认"); });
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.classList.remove("open"); });
+
+    const sh = document.getElementById("m3-sheet-scrim");
+    document.getElementById("open-sheet-btn").addEventListener("click", () => sh.classList.add("open"));
+    document.getElementById("close-sh-x").addEventListener("click", () => sh.classList.remove("open"));
+    document.getElementById("close-sh-btn").addEventListener("click", () => sh.classList.remove("open"));
+    sh.addEventListener("click", e => { if (e.target === sh) sh.classList.remove("open"); });
+
+    renderSwatches();
+    renderTypeScale();
+    renderAudit();
+
+    document.querySelectorAll(".c-pt").forEach(pt => {
+      pt.addEventListener("mouseenter", () => { document.getElementById("chart-line-readout").textContent = pt.getAttribute("data-val"); });
+      pt.addEventListener("click", () => showToast(pt.getAttribute("data-val")));
+    });
+    document.querySelectorAll(".d-seg").forEach(seg => {
+      seg.addEventListener("click", () => { document.getElementById("donut-readout").textContent = seg.getAttribute("data-d"); });
+    });
+    document.getElementById("copy-chart-css-btn").addEventListener("click", () => {
+      copyText("--md34-chart-series-1..24 & .md34-chart-card 已包含在 src/styles/charts.css", "已复制图表样式提示，完整变量见代码库 src/styles/charts.css");
+    });
+  </script>
+</body>
+</html>

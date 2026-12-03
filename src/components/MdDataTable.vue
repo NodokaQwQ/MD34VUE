@@ -47,7 +47,15 @@
               >
                 <span>{{ column.label }}</span>
                 <span class="md34-data-table__sort-indicator" aria-hidden="true">
-                  {{ sortKey === column.key ? (sortOrder === 'asc' ? '↑' : '↓') : '↕' }}
+                  <svg v-if="sortKey === column.key && sortOrder === 'asc'" class="md34-icon md34-icon--18" viewBox="0 0 24 24">
+                    <path d="M12 19V5M6 11l6-6 6 6" />
+                  </svg>
+                  <svg v-else-if="sortKey === column.key && sortOrder === 'desc'" class="md34-icon md34-icon--18" viewBox="0 0 24 24">
+                    <path d="M12 5v14M6 13l6 6 6-6" />
+                  </svg>
+                  <svg v-else class="md34-icon md34-icon--18" viewBox="0 0 24 24" style="opacity: 0.5;">
+                    <path d="M8 9l4-4 4 4M8 15l4 4 4-4" />
+                  </svg>
                 </span>
               </button>
               <template v-else>{{ column.label }}</template>

@@ -38,7 +38,11 @@
             {{ selectedOption?.label ?? placeholder }}
           </slot>
         </span>
-        <span class="md34-select__chevron" aria-hidden="true">⌄</span>
+        <span class="md34-select__chevron" aria-hidden="true">
+          <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 10l5 5 5-5" />
+          </svg>
+        </span>
       </button>
     </div>
 

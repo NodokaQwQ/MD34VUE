@@ -188,4 +188,24 @@
   --md34-glass-blur-sm: 12px;
   --md34-glass-blur-md: 16px;
   --md34-glass-blur-lg: 22px;
+
+  /* Icon Grade (0 light / -25 dark) */
+  --md34-icon-grade: 0;
+
+  /* Short Shape Aliases (matching spec shorthand) */
+  --md34-shape-xs: var(--md34-shape-extra-small);
+  --md34-shape-sm: var(--md34-shape-small);
+  --md34-shape-md: var(--md34-shape-medium);
+  --md34-shape-lg: var(--md34-shape-large);
+  --md34-shape-lg-inc: var(--md34-shape-large-increased);
+  --md34-shape-xl: var(--md34-shape-extra-large);
+  --md34-shape-xl-inc: var(--md34-shape-extra-large-increased);
+  --md34-shape-xxl: var(--md34-shape-extra-extra-large);
+}
+
+[class*="md34-"],
+[class*="md34-"] *,
+[class*="md34-"] *::before,
+[class*="md34-"] *::after {
+  box-sizing: border-box;
 }

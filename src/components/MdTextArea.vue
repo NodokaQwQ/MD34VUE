@@ -22,6 +22,7 @@
         :value="modelValue ?? ''"
         :placeholder="placeholder"
         :rows="rows"
+        :maxlength="maxlength"
         :disabled="disabled"
         :readonly="readonly"
         :required="required"
@@ -31,8 +32,13 @@
         @blur="emit('blur', $event)"
       />
     </div>
-    <div v-if="supportingText" class="md34-field__supporting-text">
-      {{ supportingText }}
+    <div v-if="supportingText || showCounter" class="md34-field__supporting-row">
+      <span v-if="supportingText" class="md34-field__supporting-text">
+        {{ supportingText }}
+      </span>
+      <span v-if="showCounter" class="md34-field__counter">
+        {{ currentLength }}<template v-if="maxlength"> / {{ maxlength }}</template>
+      </span>
     </div>
   </div>
 </template>
@@ -47,6 +53,8 @@ const props = withDefaults(
     label?: string
     placeholder?: string
     rows?: number
+    maxlength?: number
+    showCount?: boolean
     variant?: 'filled' | 'outlined'
     disabled?: boolean
     readonly?: boolean
@@ -56,6 +64,7 @@ const props = withDefaults(
   }>(),
   {
     rows: 4,
+    showCount: false,
     variant: 'filled',
     disabled: false,
     readonly: false,
@@ -74,6 +83,8 @@ const textareaRef = ref<HTMLTextAreaElement | null>(null)
 const fallbackId = `md34-textarea-${Math.random().toString(36).slice(2, 10)}`
 const inputId = computed(() => props.id ?? fallbackId)
 const supportingText = computed(() => props.error || props.hint || '')
+const currentLength = computed(() => (props.modelValue ?? '').length)
+const showCounter = computed(() => props.showCount || props.maxlength !== undefined)
 
 defineExpose({
   focus: () => textareaRef.value?.focus(),

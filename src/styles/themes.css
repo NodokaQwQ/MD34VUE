@@ -7,7 +7,8 @@
 
 :root,
 .md34-theme,
-.light {
+.light,
+[data-theme="light"] {
   color-scheme: light;
 
   /* Unified Neutral Surface Hierarchy — Light */
@@ -126,6 +127,7 @@
   --md34-outline-variant: #32323C;
   --md34-inverse-surface: #ECECF1;
   --md34-inverse-on-surface: #1C1C22;
+  --md34-icon-grade: -25;
 
   /* Chrome Scope Accent Tokens (Cyan) — Dark */
   --md34-chrome-primary: #82D3E0;
@@ -181,6 +183,7 @@
 
 /* Chrome Accent Scope (Only overrides accent roles, never surface background) */
 .md34-scope-chrome,
+[data-scope="chrome"],
 .md34-app-shell__topbar,
 .md34-app-shell__rail {
   --md34-primary: var(--md34-chrome-primary);
@@ -204,6 +207,7 @@
 
 /* Content Accent Scope */
 .md34-scope-content,
+[data-scope="content"],
 .md34-app-shell__main {
   --md34-primary: var(--md34-content-primary);
   --md34-on-primary: var(--md34-content-on-primary);
@@ -232,4 +236,6 @@
     radial-gradient(60% 45% at 12% 8%, color-mix(in srgb, var(--md34-chrome-primary) 9%, transparent), transparent 70%),
     radial-gradient(55% 45% at 88% 12%, color-mix(in srgb, var(--md34-content-primary) 8%, transparent), transparent 70%);
   background-attachment: fixed;
+  line-height: 1.55;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
