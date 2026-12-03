@@ -2,10 +2,7 @@
   <div class="md34-search" :class="disabled ? 'md34-search--disabled' : ''" role="search">
     <span class="md34-search__icon" aria-hidden="true">
       <slot name="leading">
-        <svg class="md34-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="M16 16l4.5 4.5" />
-        </svg>
+        <MdIcon name="search" />
       </slot>
     </span>
     <input
@@ -27,15 +24,14 @@
       :aria-label="clearLabel"
       @click="clear"
     >
-      <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
+      <MdIcon name="close" :size="18" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import MdIcon from './MdIcon.vue'
 
 withDefaults(
   defineProps<{

@@ -12,16 +12,14 @@
       <div class="md34-app-shell__brand">
         <button
           v-if="collapsible"
-          class="md34-app-shell__collapse md34-state-layer md34-focus-ring"
+          class="md34-app-shell__collapse md34-state-layer md34-focus-ring md34-touch-target"
           type="button"
           :aria-label="collapsed ? expandLabel : collapseLabel"
           :aria-pressed="collapsed"
           @click="emit('update:collapsed', !collapsed)"
         >
           <slot name="collapseIcon" :collapsed="collapsed">
-            <svg class="md34-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
+            <MdIcon name="menu" />
           </slot>
         </button>
         <span v-if="logo || $slots.logo" class="md34-app-shell__logo">
@@ -45,7 +43,7 @@
             :is="item.href ? 'a' : 'button'"
             v-for="item in navItems"
             :key="item.key"
-            class="md34-app-shell__nav-item md34-state-layer md34-focus-ring"
+            class="md34-app-shell__nav-item md34-state-layer md34-focus-ring md34-touch-target"
             :class="item.key === activeKey ? 'md34-app-shell__nav-item--active' : ''"
             :href="item.href"
             :type="item.href ? undefined : 'button'"
@@ -54,7 +52,9 @@
             :aria-current="item.key === activeKey ? 'page' : undefined"
             @click="emit('nav', item.key)"
           >
-            <slot name="navIcon" :item="item" :active="item.key === activeKey" />
+            <span class="md34-app-shell__nav-icon">
+              <slot name="navIcon" :item="item" :active="item.key === activeKey" />
+            </span>
             <span class="md34-app-shell__nav-label">{{ item.label }}</span>
             <MdBadge v-if="item.badge !== undefined" class="md34-app-shell__nav-badge" variant="secondary">{{ item.badge }}</MdBadge>
           </component>
@@ -74,6 +74,7 @@
 
 <script setup lang="ts">
 import MdBadge from './MdBadge.vue'
+import MdIcon from './MdIcon.vue'
 import type { MdNavItem } from '@/types'
 
 withDefaults(

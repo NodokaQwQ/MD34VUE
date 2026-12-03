@@ -12,98 +12,98 @@
   /* ------------------------------------------------------------------------
      Typography Scale (15 Baseline + 15 M3 Expressive Emphasized Weights)
      ------------------------------------------------------------------------ */
-  --md34-typescale-display-large-size: 3.5625rem;      /* 57px */
-  --md34-typescale-display-large-line-height: 4rem;    /* 64px */
+  --md34-typescale-display-large-size: 3.5625rem;
+  --md34-typescale-display-large-line-height: 4rem;
   --md34-typescale-display-large-weight: 400;
   --md34-typescale-display-large-emphasized-weight: 500;
   --md34-typescale-display-large-tracking: -0.015625rem;
 
-  --md34-typescale-display-medium-size: 2.8125rem;     /* 45px */
-  --md34-typescale-display-medium-line-height: 3.25rem;/* 52px */
+  --md34-typescale-display-medium-size: 2.8125rem;
+  --md34-typescale-display-medium-line-height: 3.25rem;
   --md34-typescale-display-medium-weight: 400;
   --md34-typescale-display-medium-emphasized-weight: 500;
   --md34-typescale-display-medium-tracking: 0;
 
-  --md34-typescale-display-small-size: 2.25rem;        /* 36px */
-  --md34-typescale-display-small-line-height: 2.75rem; /* 44px */
+  --md34-typescale-display-small-size: 2.25rem;
+  --md34-typescale-display-small-line-height: 2.75rem;
   --md34-typescale-display-small-weight: 400;
   --md34-typescale-display-small-emphasized-weight: 500;
   --md34-typescale-display-small-tracking: 0;
 
-  --md34-typescale-headline-large-size: 2rem;          /* 32px */
-  --md34-typescale-headline-large-line-height: 2.5rem; /* 40px */
+  --md34-typescale-headline-large-size: 2rem;
+  --md34-typescale-headline-large-line-height: 2.5rem;
   --md34-typescale-headline-large-weight: 400;
   --md34-typescale-headline-large-emphasized-weight: 500;
   --md34-typescale-headline-large-tracking: 0;
 
-  --md34-typescale-headline-medium-size: 1.75rem;      /* 28px */
-  --md34-typescale-headline-medium-line-height: 2.25rem;/* 36px */
+  --md34-typescale-headline-medium-size: 1.75rem;
+  --md34-typescale-headline-medium-line-height: 2.25rem;
   --md34-typescale-headline-medium-weight: 400;
   --md34-typescale-headline-medium-emphasized-weight: 500;
   --md34-typescale-headline-medium-tracking: 0;
 
-  --md34-typescale-headline-small-size: 1.5rem;        /* 24px */
-  --md34-typescale-headline-small-line-height: 2rem;   /* 32px */
+  --md34-typescale-headline-small-size: 1.5rem;
+  --md34-typescale-headline-small-line-height: 2rem;
   --md34-typescale-headline-small-weight: 400;
   --md34-typescale-headline-small-emphasized-weight: 500;
   --md34-typescale-headline-small-tracking: 0;
 
-  --md34-typescale-title-large-size: 1.375rem;         /* 22px */
-  --md34-typescale-title-large-line-height: 1.75rem;   /* 28px */
+  --md34-typescale-title-large-size: 1.375rem;
+  --md34-typescale-title-large-line-height: 1.75rem;
   --md34-typescale-title-large-weight: 400;
   --md34-typescale-title-large-emphasized-weight: 500;
   --md34-typescale-title-large-tracking: 0;
 
-  --md34-typescale-title-medium-size: 1rem;            /* 16px */
-  --md34-typescale-title-medium-line-height: 1.5rem;   /* 24px */
+  --md34-typescale-title-medium-size: 1rem;
+  --md34-typescale-title-medium-line-height: 1.5rem;
   --md34-typescale-title-medium-weight: 500;
   --md34-typescale-title-medium-emphasized-weight: 600;
   --md34-typescale-title-medium-tracking: 0.009375rem;
 
-  --md34-typescale-title-small-size: 0.875rem;         /* 14px */
-  --md34-typescale-title-small-line-height: 1.25rem;   /* 20px */
+  --md34-typescale-title-small-size: 0.875rem;
+  --md34-typescale-title-small-line-height: 1.25rem;
   --md34-typescale-title-small-weight: 500;
   --md34-typescale-title-small-emphasized-weight: 600;
   --md34-typescale-title-small-tracking: 0.00625rem;
 
-  --md34-typescale-body-large-size: 1rem;              /* 16px */
-  --md34-typescale-body-large-line-height: 1.5rem;     /* 24px */
+  --md34-typescale-body-large-size: 1rem;
+  --md34-typescale-body-large-line-height: 1.5rem;
   --md34-typescale-body-large-weight: 400;
   --md34-typescale-body-large-emphasized-weight: 500;
   --md34-typescale-body-large-tracking: 0.03125rem;
 
-  --md34-typescale-body-medium-size: 0.875rem;         /* 14px */
-  --md34-typescale-body-medium-line-height: 1.25rem;   /* 20px */
+  --md34-typescale-body-medium-size: 0.875rem;
+  --md34-typescale-body-medium-line-height: 1.25rem;
   --md34-typescale-body-medium-weight: 400;
   --md34-typescale-body-medium-emphasized-weight: 500;
   --md34-typescale-body-medium-tracking: 0.015625rem;
 
-  --md34-typescale-body-small-size: 0.75rem;           /* 12px */
-  --md34-typescale-body-small-line-height: 1rem;       /* 16px */
+  --md34-typescale-body-small-size: 0.75rem;
+  --md34-typescale-body-small-line-height: 1rem;
   --md34-typescale-body-small-weight: 400;
   --md34-typescale-body-small-emphasized-weight: 500;
   --md34-typescale-body-small-tracking: 0.025rem;
 
-  --md34-typescale-label-large-size: 0.875rem;         /* 14px */
-  --md34-typescale-label-large-line-height: 1.25rem;   /* 20px */
+  --md34-typescale-label-large-size: 0.875rem;
+  --md34-typescale-label-large-line-height: 1.25rem;
   --md34-typescale-label-large-weight: 500;
   --md34-typescale-label-large-emphasized-weight: 600;
   --md34-typescale-label-large-tracking: 0.00625rem;
 
-  --md34-typescale-label-medium-size: 0.75rem;         /* 12px */
-  --md34-typescale-label-medium-line-height: 1rem;     /* 16px */
+  --md34-typescale-label-medium-size: 0.75rem;
+  --md34-typescale-label-medium-line-height: 1rem;
   --md34-typescale-label-medium-weight: 500;
   --md34-typescale-label-medium-emphasized-weight: 600;
   --md34-typescale-label-medium-tracking: 0.03125rem;
 
-  --md34-typescale-label-small-size: 0.6875rem;        /* 11px */
-  --md34-typescale-label-small-line-height: 1rem;      /* 16px */
+  --md34-typescale-label-small-size: 0.6875rem;
+  --md34-typescale-label-small-line-height: 1rem;
   --md34-typescale-label-small-weight: 500;
   --md34-typescale-label-small-emphasized-weight: 600;
   --md34-typescale-label-small-tracking: 0.03125rem;
 
   /* ------------------------------------------------------------------------
-     Shape Scale (10 Corner Radius Steps + Directional Tokens)
+     Shape Scale (10 Steps + Directional + Short Aliases)
      ------------------------------------------------------------------------ */
   --md34-shape-none: 0px;
   --md34-shape-extra-small: 4px;
@@ -116,6 +116,15 @@
   --md34-shape-extra-extra-large: 48px;
   --md34-shape-full: 9999px;
 
+  --md34-shape-xs: var(--md34-shape-extra-small);
+  --md34-shape-sm: var(--md34-shape-small);
+  --md34-shape-md: var(--md34-shape-medium);
+  --md34-shape-lg: var(--md34-shape-large);
+  --md34-shape-lg-inc: var(--md34-shape-large-increased);
+  --md34-shape-xl: var(--md34-shape-extra-large);
+  --md34-shape-xl-inc: var(--md34-shape-extra-large-increased);
+  --md34-shape-xxl: var(--md34-shape-extra-extra-large);
+
   --md34-shape-extra-small-top: 4px 4px 0 0;
   --md34-shape-large-top: 16px 16px 0 0;
   --md34-shape-large-start: 16px 0 0 16px;
@@ -123,7 +132,7 @@
   --md34-shape-extra-large-top: 28px 28px 0 0;
 
   /* ------------------------------------------------------------------------
-     Elevation (Levels 0–5; surface-tint-color deprecated in M3)
+     Elevation (M3 Levels 0–5)
      ------------------------------------------------------------------------ */
   --md34-elevation-0: none;
   --md34-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.16), 0 1px 3px 1px rgba(0, 0, 0, 0.08);
@@ -131,6 +140,17 @@
   --md34-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.18);
   --md34-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.12), 0 2px 3px rgba(0, 0, 0, 0.20);
   --md34-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.14), 0 4px 4px rgba(0, 0, 0, 0.22);
+
+  /* ------------------------------------------------------------------------
+     Z-Index Layer Scale (Strict Non-Overlapping Hierarchy)
+     ------------------------------------------------------------------------ */
+  --md34-z-sticky: 10;
+  --md34-z-topbar: 100;
+  --md34-z-sheet-standard: 200;
+  --md34-z-modal: 1100;
+  --md34-z-popover: 1250;
+  --md34-z-tooltip: 1280;
+  --md34-z-snackbar: 1300;
 
   /* ------------------------------------------------------------------------
      State Layer Opacities & Touch Targets
@@ -144,7 +164,7 @@
   --md34-min-touch-target: 48px;
 
   /* ------------------------------------------------------------------------
-     Motion Physics (M3 Expressive Spring -> Web Cubic-Bezier + Durations)
+     Motion Physics (M3 Expressive Spring & Standard Curves)
      ------------------------------------------------------------------------ */
   --md34-motion-expr-spatial-fast-curve: cubic-bezier(0.42, 1.67, 0.21, 0.90);
   --md34-motion-expr-spatial-fast-duration: 350ms;
@@ -167,40 +187,11 @@
   --md34-motion-std-spatial-slow-curve: cubic-bezier(0.27, 1.06, 0.18, 1.00);
   --md34-motion-std-spatial-slow-duration: 750ms;
 
-  /* Legacy Motion Fallbacks */
-  --md34-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-  --md34-motion-easing-decelerate: cubic-bezier(0, 0, 0, 1);
-  --md34-motion-easing-accelerate: cubic-bezier(0.3, 0, 1, 1);
-  --md34-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --md34-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
-  --md34-motion-duration-short-1: 50ms;
-  --md34-motion-duration-short-2: 100ms;
-  --md34-motion-duration-short-3: 150ms;
-  --md34-motion-duration-short-4: 200ms;
-  --md34-motion-duration-medium-1: 250ms;
-  --md34-motion-duration-medium-2: 300ms;
-  --md34-motion-duration-medium-3: 350ms;
-  --md34-motion-duration-medium-4: 400ms;
-  --md34-motion-duration-long-1: 450ms;
-  --md34-motion-duration-long-2: 500ms;
-
-  /* Glassmorphism & Blur */
+  /* Glassmorphism & Icon Grade */
   --md34-glass-blur-sm: 12px;
   --md34-glass-blur-md: 16px;
   --md34-glass-blur-lg: 22px;
-
-  /* Icon Grade (0 light / -25 dark) */
   --md34-icon-grade: 0;
-
-  /* Short Shape Aliases (matching spec shorthand) */
-  --md34-shape-xs: var(--md34-shape-extra-small);
-  --md34-shape-sm: var(--md34-shape-small);
-  --md34-shape-md: var(--md34-shape-medium);
-  --md34-shape-lg: var(--md34-shape-large);
-  --md34-shape-lg-inc: var(--md34-shape-large-increased);
-  --md34-shape-xl: var(--md34-shape-extra-large);
-  --md34-shape-xl-inc: var(--md34-shape-extra-large-increased);
-  --md34-shape-xxl: var(--md34-shape-extra-extra-large);
 }
 
 [class*="md34-"],

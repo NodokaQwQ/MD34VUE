@@ -23,9 +23,7 @@
   >
     <span v-if="$slots.leading || selected" class="md34-chip__leading" aria-hidden="true">
       <slot name="leading">
-        <svg v-if="selected" class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 13l4 4L19 7" />
-        </svg>
+        <MdIcon v-if="selected" name="check" :size="18" />
       </slot>
     </span>
     <span class="md34-chip__label">
@@ -39,9 +37,7 @@
       :aria-label="removeLabel"
       @click.stop="emit('remove')"
     >
-      <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
+      <MdIcon name="close" :size="18" />
     </button>
     <span v-else-if="$slots.trailing" class="md34-chip__trailing" aria-hidden="true">
       <slot name="trailing" />
@@ -51,6 +47,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import MdIcon from './MdIcon.vue'
 import type { MdChipKind } from '@/types'
 
 const props = withDefaults(

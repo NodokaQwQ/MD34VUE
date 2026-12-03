@@ -1,7 +1,11 @@
 <template>
   <div
     class="md34-button-group"
-    :class="[`md34-button-group--${variant}`, size !== 'md' ? `md34-button-group--${size}` : '']"
+    :class="[
+      `md34-button-group--${variant}`,
+      size !== 'md' ? `md34-button-group--${size}` : '',
+      appearance === 'outlined' ? 'md34-button-group--outlined' : ''
+    ]"
     role="group"
     :aria-label="ariaLabel"
   >
@@ -16,14 +20,7 @@
       @click="onSelect(item)"
     >
       <slot name="item" :item="item" :selected="isSelected(item.key)">
-        <svg
-          v-if="showCheck && isSelected(item.key)"
-          class="md34-icon md34-icon--18"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path d="M5 13l4 4L19 7" />
-        </svg>
+        <MdIcon v-if="showCheck && isSelected(item.key)" name="check" :size="18" />
         <span>{{ item.label }}</span>
       </slot>
     </button>
@@ -31,13 +28,15 @@
 </template>
 
 <script setup lang="ts">
-import type { MdButtonGroupVariant, MdSize, MdTabItem } from '../types'
+import MdIcon from './MdIcon.vue'
+import type { MdButtonGroupVariant, MdSize, MdTabItem } from '@/types'
 
 const props = withDefaults(
   defineProps<{
     modelValue: string | string[]
     items: MdTabItem[]
     variant?: MdButtonGroupVariant
+    appearance?: 'tonal' | 'outlined'
     size?: MdSize
     multiSelect?: boolean
     showCheck?: boolean
@@ -45,6 +44,7 @@ const props = withDefaults(
   }>(),
   {
     variant: 'connected',
+    appearance: 'tonal',
     size: 'md',
     multiSelect: false,
     showCheck: true,

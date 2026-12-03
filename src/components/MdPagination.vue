@@ -24,9 +24,7 @@
         :aria-label="previousLabel"
         @click="goTo(page - 1)"
       >
-        <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M15 6l-6 6 6 6" />
-        </svg>
+        <MdIcon name="chevron-left" :size="18" />
       </button>
       <button
         v-for="(item, index) in visiblePages"
@@ -47,9 +45,7 @@
         :aria-label="nextLabel"
         @click="goTo(page + 1)"
       >
-        <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 6l6 6-6 6" />
-        </svg>
+        <MdIcon name="chevron-right" :size="18" />
       </button>
     </div>
   </nav>
@@ -57,6 +53,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import MdIcon from './MdIcon.vue'
 import MdSelect from './MdSelect.vue'
 
 const props = withDefaults(

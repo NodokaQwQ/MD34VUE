@@ -1,32 +1,37 @@
 <template>
-  <div class="md34-segmented" role="group" :aria-label="ariaLabel">
-    <button
-      v-for="item in items"
-      :key="item.key"
-      class="md34-segment md34-state-layer md34-focus-ring"
-      :class="item.key === modelValue ? 'md34-segment--active' : ''"
-      type="button"
-      :disabled="item.disabled"
-      :aria-pressed="item.key === modelValue"
-      @click="select(item)"
-    >
-      <slot name="item" :item="item" :active="item.key === modelValue">
-        {{ item.label }}
-      </slot>
-    </button>
-  </div>
+  <MdButtonGroup
+    :model-value="modelValue"
+    :items="items"
+    variant="connected"
+    :appearance="appearance"
+    :size="size"
+    :show-check="showCheck"
+    :aria-label="ariaLabel"
+    @change="onChange"
+  >
+    <template v-if="$slots.item" #item="{ item, selected }">
+      <slot name="item" :item="item" :active="selected" />
+    </template>
+  </MdButtonGroup>
 </template>
 
 <script setup lang="ts">
-import type { MdTabItem } from '@/types'
+import MdButtonGroup from './MdButtonGroup.vue'
+import type { MdSize, MdTabItem } from '@/types'
 
 const props = withDefaults(
   defineProps<{
     modelValue: string
     items: MdTabItem[]
+    appearance?: 'tonal' | 'outlined'
+    size?: MdSize
+    showCheck?: boolean
     ariaLabel?: string
   }>(),
   {
+    appearance: 'tonal',
+    size: 'md',
+    showCheck: true,
     ariaLabel: 'Segmented control'
   }
 )
@@ -36,9 +41,10 @@ const emit = defineEmits<{
   change: [value: string, item: MdTabItem]
 }>()
 
-function select(item: MdTabItem) {
-  if (item.disabled || item.key === props.modelValue) return
-  emit('update:modelValue', item.key)
-  emit('change', item.key, item)
+function onChange(value: string | string[], item: MdTabItem) {
+  const next = Array.isArray(value) ? value[0] ?? '' : value
+  if (next === props.modelValue) return
+  emit('update:modelValue', next)
+  emit('change', next, item)
 }
 </script>

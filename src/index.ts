@@ -18,6 +18,7 @@ export type {
   MdDatePreset,
   MdDensity,
   MdDividerInset,
+  MdIconName,
   MdIconButtonVariant,
   MdIconButtonWidth,
   MdLineChartSeries,

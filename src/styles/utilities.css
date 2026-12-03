@@ -1,5 +1,6 @@
 /* ==========================================================================
-   MD34VUE — Interaction State Layers, Focus Rings, Touch Targets & Glass
+   MD34VUE — Interaction State Layers, Focus Rings, Touch Targets & Icons
+   Aligned to m3.material.io/foundations/interaction/states
    ========================================================================== */
 
 .md34-sr-only {
@@ -16,7 +17,6 @@
 
 .md34-state-layer {
   position: relative;
-  overflow: hidden;
   --md34-state-color: currentColor;
 }
 
@@ -35,7 +35,8 @@
   opacity: var(--md34-state-hover);
 }
 
-.md34-state-layer:focus-visible::before {
+.md34-state-layer:focus-visible::before,
+.md34-state-layer:has(> input:focus-visible)::before {
   opacity: var(--md34-state-focus);
 }
 
@@ -44,8 +45,11 @@
 }
 
 .md34-state-layer[disabled]::before,
-.md34-state-layer[aria-disabled="true"]::before {
-  opacity: 0;
+.md34-state-layer[aria-disabled="true"]::before,
+.md34-state-layer:has(> input:disabled)::before,
+.md34-choice--disabled .md34-state-layer::before,
+.md34-chip--disabled::before {
+  opacity: 0 !important;
 }
 
 .md34-focus-ring:focus-visible {

@@ -2,15 +2,17 @@
   <label
     class="md34-slider"
     :class="[`md34-slider--${size}`, disabled ? 'md34-slider--disabled' : '']"
+    :style="{ '--md34-slider-pct': `${percentage}%` }"
   >
     <span v-if="label || $slots.label" class="md34-slider__label">
       <slot name="label">{{ label }}</slot>
       <span class="md34-slider__value">{{ modelValue }}</span>
     </span>
     <span class="md34-slider__control">
+      <span class="md34-slider__track-active" aria-hidden="true" />
       <span class="md34-slider__track-inactive" aria-hidden="true" />
-      <span class="md34-slider__track-active" :style="{ width: activeWidth }" aria-hidden="true" />
-      <span class="md34-slider__handle" :style="{ left: `${percentage}%` }" aria-hidden="true" />
+      <span v-if="percentage < 96" class="md34-slider__stop" aria-hidden="true" />
+      <span class="md34-slider__handle" aria-hidden="true" />
       <input
         class="md34-slider__input"
         type="range"
@@ -61,6 +63,4 @@ const percentage = computed(() => {
   if (span <= 0) return 0
   return Math.min(100, Math.max(0, ((props.modelValue - props.min) / span) * 100))
 })
-
-const activeWidth = computed(() => `calc(${percentage.value}% - 6px)`)
 </script>

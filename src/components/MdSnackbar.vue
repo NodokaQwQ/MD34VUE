@@ -13,7 +13,7 @@
         </div>
         <button
           v-if="actionLabel"
-          class="md34-snackbar__action md34-state-layer md34-focus-ring"
+          class="md34-snackbar__action md34-state-layer md34-focus-ring md34-touch-target"
           type="button"
           @click="emit('action')"
         >
@@ -26,9 +26,7 @@
           :aria-label="closeLabel"
           @click="emit('update:modelValue', false)"
         >
-          <svg class="md34-icon md34-icon--18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <MdIcon name="close" :size="18" />
         </button>
       </div>
     </Transition>
@@ -36,7 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue'
+import { onBeforeUnmount, watch } from 'vue'
+import MdIcon from './MdIcon.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -72,4 +71,6 @@ watch(
     }
   }
 )
+
+onBeforeUnmount(() => window.clearTimeout(timer))
 </script>

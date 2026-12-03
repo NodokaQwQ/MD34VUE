@@ -1,5 +1,10 @@
 @import "./tokens.css";
 @import "./themes.css";
 @import "./utilities.css";
-@import "./components.css";
+@import "./navigation.css";
+@import "./actions.css";
+@import "./communication.css";
+@import "./containment.css";
+@import "./inputs.css";
+@import "./admin.css";
 @import "./charts.css";

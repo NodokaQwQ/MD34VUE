@@ -5,23 +5,25 @@
         v-if="modelValue"
         class="md34-sheet-host"
         :class="[`md34-sheet-host--${mode}`, `md34-sheet-host--${side}`]"
-        @keydown.esc="close"
       >
         <div v-if="mode === 'modal'" class="md34-sheet-scrim" @click="closeOnScrim && close()" />
         <aside
           class="md34-side-sheet"
           :class="[`md34-side-sheet--${side}`, `md34-side-sheet--${mode}`]"
           role="dialog"
-          aria-modal="true"
+          :aria-modal="mode === 'modal' ? 'true' : undefined"
           :aria-labelledby="title ? titleId : undefined"
         >
           <header v-if="title || $slots.header" class="md34-side-sheet__header">
             <slot name="header">
               <h2 :id="titleId" class="md34-side-sheet__title">{{ title }}</h2>
-              <button class="md34-side-sheet__close md34-state-layer md34-focus-ring md34-touch-target" type="button" :aria-label="closeLabel" @click="close">
-                <svg class="md34-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
+              <button
+                class="md34-side-sheet__close md34-state-layer md34-focus-ring md34-touch-target"
+                type="button"
+                :aria-label="closeLabel"
+                @click="close"
+              >
+                <MdIcon name="close" />
               </button>
             </slot>
           </header>
@@ -38,6 +40,8 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted } from 'vue'
+import MdIcon from './MdIcon.vue'
 import type { MdSheetMode, MdSheetSide } from '@/types'
 
 const props = withDefaults(
@@ -48,12 +52,14 @@ const props = withDefaults(
     side?: MdSheetSide
     closeLabel?: string
     closeOnScrim?: boolean
+    closeOnEsc?: boolean
   }>(),
   {
     mode: 'modal',
     side: 'right',
     closeLabel: 'Close',
-    closeOnScrim: true
+    closeOnScrim: true,
+    closeOnEsc: true
   }
 )
 
@@ -65,7 +71,17 @@ const emit = defineEmits<{
 const titleId = `md34-sheet-${Math.random().toString(36).slice(2, 10)}`
 
 function close() {
+  if (!props.modelValue) return
   emit('update:modelValue', false)
   emit('close')
 }
+
+function onKeyDown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && props.modelValue && props.closeOnEsc) {
+    close()
+  }
+}
+
+onMounted(() => document.addEventListener('keydown', onKeyDown))
+onBeforeUnmount(() => document.removeEventListener('keydown', onKeyDown))
 </script>

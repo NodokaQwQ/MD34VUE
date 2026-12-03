@@ -18,12 +18,8 @@
         }"
         aria-hidden="true"
       >
-        <svg v-if="indeterminate" class="md34-icon md34-icon--18 md34-checkbox__mark" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 12h12" />
-        </svg>
-        <svg v-else-if="modelValue" class="md34-icon md34-icon--18 md34-checkbox__mark" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 12.5l4.5 4.5L19 7.5" />
-        </svg>
+        <MdIcon v-if="indeterminate" name="minus" :size="18" class="md34-checkbox__mark" />
+        <MdIcon v-else-if="modelValue" name="check" :size="18" class="md34-checkbox__mark" />
       </span>
     </span>
     <span v-if="label || $slots.default" class="md34-choice__label">
@@ -33,6 +29,8 @@
 </template>
 
 <script setup lang="ts">
+import MdIcon from './MdIcon.vue'
+
 withDefaults(
   defineProps<{
     modelValue: boolean

@@ -3,10 +3,11 @@
     :is="tag"
     :class="classes"
     :type="tag === 'button' ? type : undefined"
-    :href="href"
-    :disabled="tag === 'button' ? disabled || loading : undefined"
-    :aria-disabled="tag !== 'button' && (disabled || loading) ? 'true' : undefined"
+    :href="tag === 'a' && !isDisabled ? href : undefined"
+    :disabled="tag === 'button' ? isDisabled : undefined"
+    :aria-disabled="tag !== 'button' && isDisabled ? 'true' : undefined"
     :aria-pressed="toggle ? selected : undefined"
+    :tabindex="tag !== 'button' && isDisabled ? -1 : undefined"
   >
     <span v-if="loading" class="md34-button__spinner" aria-hidden="true" />
     <span v-if="$slots.leading" class="md34-button__leading">
@@ -54,6 +55,7 @@ const props = withDefaults(
 )
 
 const tag = computed(() => (props.href ? 'a' : 'button'))
+const isDisabled = computed(() => props.disabled || props.loading)
 
 const classes = computed(() => [
   'md34-button',

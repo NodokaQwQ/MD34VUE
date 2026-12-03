@@ -101,7 +101,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border-radius: var(--md34-shape-medium);
+  border-radius: var(--md34-shape-large-increased);
   background-color: color-mix(in srgb, var(--md34-surface-container-low) 82%, transparent);
   backdrop-filter: blur(var(--md34-glass-blur-sm)) saturate(125%);
   -webkit-backdrop-filter: blur(var(--md34-glass-blur-sm)) saturate(125%);
@@ -208,11 +208,9 @@
   z-index: 20;
   padding: 6px 10px;
   border-radius: var(--md34-shape-small);
-  background-color: color-mix(in srgb, var(--md34-surface-container) 88%, transparent);
-  backdrop-filter: blur(var(--md34-glass-blur-sm));
-  -webkit-backdrop-filter: blur(var(--md34-glass-blur-sm));
+  background-color: var(--md34-surface-container);
   box-shadow: var(--md34-elevation-2);
-  border: 1px solid var(--md34-outline-variant);
+  border: 1px solid color-mix(in srgb, var(--md34-outline-variant) 60%, transparent);
   color: var(--md34-on-surface);
   font-family: var(--md34-font-mono);
   font-size: var(--md34-typescale-label-small-size);

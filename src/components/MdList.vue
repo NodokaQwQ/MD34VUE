@@ -1,11 +1,26 @@
 <template>
-  <div class="md34-list" :class="density === 'compact' ? 'md34-list--compact' : ''" role="list">
+  <div
+    class="md34-list"
+    :class="[
+      density === 'compact' ? 'md34-list--compact' : '',
+      variant === 'plain' ? 'md34-list--plain' : ''
+    ]"
+    role="list"
+  >
     <component
       :is="item.href ? 'a' : 'button'"
       v-for="item in items"
       :key="item.key"
       class="md34-list-item md34-state-layer md34-focus-ring"
-      :class="[item.selected ? 'md34-list-item--selected' : '', item.disabled ? 'md34-list-item--disabled' : '']"
+      :class="[
+        item.selected ? 'md34-list-item--selected' : '',
+        item.disabled ? 'md34-list-item--disabled' : '',
+        item.overline && item.supportingText
+          ? 'md34-list-item--three-line'
+          : item.supportingText || item.overline
+            ? 'md34-list-item--two-line'
+            : ''
+      ]"
       role="listitem"
       :href="item.href"
       :type="item.href ? undefined : 'button'"
@@ -38,9 +53,11 @@ withDefaults(
   defineProps<{
     items: MdListItem[]
     density?: MdDensity
+    variant?: 'segmented' | 'plain'
   }>(),
   {
-    density: 'comfortable'
+    density: 'comfortable',
+    variant: 'segmented'
   }
 )
 
