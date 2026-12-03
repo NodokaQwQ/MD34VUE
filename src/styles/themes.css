@@ -1,0 +1,235 @@
+/* ==========================================================================
+   MD34VUE — Unified Neutral Surface + Dual-Scope Accent Themes (Light & Dark)
+   - Entire page shares unified neutral Surface hierarchy (no partitioned backgrounds)
+   - Chrome scope (topbar/rail): Cyan accent (#006874 light / #82D3E0 dark)
+   - Content scope (main area): Magenta accent (#844C73 light / #F7B2DF dark)
+   ========================================================================== */
+
+:root,
+.md34-theme,
+.light {
+  color-scheme: light;
+
+  /* Unified Neutral Surface Hierarchy — Light */
+  --md34-surface: #F6F6F8;
+  --md34-surface-dim: #DCDCE0;
+  --md34-surface-bright: #FFFFFF;
+  --md34-surface-container-lowest: #FFFFFF;
+  --md34-surface-container-low: #F0F0F4;
+  --md34-surface-container: #EAEAEF;
+  --md34-surface-container-high: #E4E4EA;
+  --md34-surface-container-highest: #DDDDE4;
+  --md34-on-surface: #18181D;
+  --md34-on-surface-variant: #4A4A55;
+  --md34-outline: #767684;
+  --md34-outline-variant: #C9C9D4;
+  --md34-inverse-surface: #2D2D35;
+  --md34-inverse-on-surface: #F2F2F6;
+  --md34-scrim: rgba(0, 0, 0, 0.32);
+  --md34-shadow: #000000;
+
+  /* Chrome Scope Accent Tokens (Cyan) — Light */
+  --md34-chrome-primary: #006874;
+  --md34-chrome-on-primary: #FFFFFF;
+  --md34-chrome-primary-container: #9EEFFD;
+  --md34-chrome-on-primary-container: #004F58;
+  --md34-chrome-secondary: #4A6267;
+  --md34-chrome-on-secondary: #FFFFFF;
+  --md34-chrome-secondary-container: #CDE7EC;
+  --md34-chrome-on-secondary-container: #334B4F;
+  --md34-chrome-tertiary: #525E7D;
+  --md34-chrome-on-tertiary: #FFFFFF;
+  --md34-chrome-tertiary-container: #DAE2FF;
+  --md34-chrome-on-tertiary-container: #3B4664;
+  --md34-chrome-inverse-primary: #82D3E0;
+  --md34-chrome-primary-fixed: #9EEFFD;
+  --md34-chrome-primary-fixed-dim: #82D3E0;
+  --md34-chrome-on-primary-fixed: #001F24;
+  --md34-chrome-on-primary-fixed-variant: #004F58;
+
+  /* Content Scope Accent Tokens (Magenta) — Light */
+  --md34-content-primary: #844C73;
+  --md34-content-on-primary: #FFFFFF;
+  --md34-content-primary-container: #FFD7EF;
+  --md34-content-on-primary-container: #69345A;
+  --md34-content-secondary: #705766;
+  --md34-content-on-secondary: #FFFFFF;
+  --md34-content-secondary-container: #FADAEC;
+  --md34-content-on-secondary-container: #57404E;
+  --md34-content-tertiary: #815340;
+  --md34-content-on-tertiary: #FFFFFF;
+  --md34-content-tertiary-container: #FFDBCD;
+  --md34-content-on-tertiary-container: #663C2A;
+  --md34-content-inverse-primary: #F7B2DF;
+  --md34-content-primary-fixed: #FFD7EF;
+  --md34-content-primary-fixed-dim: #F7B2DF;
+  --md34-content-on-primary-fixed: #360B2B;
+  --md34-content-on-primary-fixed-variant: #69345A;
+
+  /* Global Semantic Roles — Light */
+  --md34-error: #BA1A1A;
+  --md34-on-error: #FFFFFF;
+  --md34-error-container: #FFDAD6;
+  --md34-on-error-container: #93000A;
+
+  --md34-success: #35BD9A;
+  --md34-on-success: #002117;
+  --md34-success-container: #C9EEE4;
+  --md34-on-success-container: #082D23;
+
+  --md34-warning: #E8A11F;
+  --md34-on-warning: #2C1B00;
+  --md34-warning-container: #F8DDA3;
+  --md34-on-warning-container: #2C1B00;
+
+  --md34-info: #006874;
+  --md34-on-info: #FFFFFF;
+  --md34-info-container: #9EEFFD;
+  --md34-on-info-container: #004F58;
+
+  /* Default Root Accent Bindings (Content Magenta by default) */
+  --md34-primary: var(--md34-content-primary);
+  --md34-on-primary: var(--md34-content-on-primary);
+  --md34-primary-container: var(--md34-content-primary-container);
+  --md34-on-primary-container: var(--md34-content-on-primary-container);
+  --md34-secondary: var(--md34-content-secondary);
+  --md34-on-secondary: var(--md34-content-on-secondary);
+  --md34-secondary-container: var(--md34-content-secondary-container);
+  --md34-on-secondary-container: var(--md34-content-on-secondary-container);
+  --md34-tertiary: var(--md34-content-tertiary);
+  --md34-on-tertiary: var(--md34-content-on-tertiary);
+  --md34-tertiary-container: var(--md34-content-tertiary-container);
+  --md34-on-tertiary-container: var(--md34-content-on-tertiary-container);
+  --md34-inverse-primary: var(--md34-content-inverse-primary);
+  --md34-primary-fixed: var(--md34-content-primary-fixed);
+  --md34-primary-fixed-dim: var(--md34-content-primary-fixed-dim);
+  --md34-on-primary-fixed: var(--md34-content-on-primary-fixed);
+  --md34-on-primary-fixed-variant: var(--md34-content-on-primary-fixed-variant);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Unified Neutral Surface Hierarchy — Dark */
+  --md34-surface: #121216;
+  --md34-surface-dim: #0E0E12;
+  --md34-surface-bright: #2B2B33;
+  --md34-surface-container-lowest: #0B0B0F;
+  --md34-surface-container-low: #18181D;
+  --md34-surface-container: #1E1E24;
+  --md34-surface-container-high: #26262E;
+  --md34-surface-container-highest: #30303A;
+  --md34-on-surface: #ECECF1;
+  --md34-on-surface-variant: #A8A8B3;
+  --md34-outline: #7C7C88;
+  --md34-outline-variant: #32323C;
+  --md34-inverse-surface: #ECECF1;
+  --md34-inverse-on-surface: #1C1C22;
+
+  /* Chrome Scope Accent Tokens (Cyan) — Dark */
+  --md34-chrome-primary: #82D3E0;
+  --md34-chrome-on-primary: #00363D;
+  --md34-chrome-primary-container: #004F58;
+  --md34-chrome-on-primary-container: #9EEFFD;
+  --md34-chrome-secondary: #B1CBD0;
+  --md34-chrome-on-secondary: #1C3438;
+  --md34-chrome-secondary-container: #203D42;
+  --md34-chrome-on-secondary-container: #CDE7EC;
+  --md34-chrome-tertiary: #BAC6EA;
+  --md34-chrome-on-tertiary: #24304D;
+  --md34-chrome-tertiary-container: #3B4664;
+  --md34-chrome-on-tertiary-container: #DAE2FF;
+  --md34-chrome-inverse-primary: #006874;
+
+  /* Content Scope Accent Tokens (Magenta) — Dark */
+  --md34-content-primary: #F7B2DF;
+  --md34-content-on-primary: #4F1E43;
+  --md34-content-primary-container: #5C294E;
+  --md34-content-on-primary-container: #FFD7EF;
+  --md34-content-secondary: #DDBECF;
+  --md34-content-on-secondary: #3F2A38;
+  --md34-content-secondary-container: #493141;
+  --md34-content-on-secondary-container: #FADAEC;
+  --md34-content-tertiary: #F5B9A1;
+  --md34-content-on-tertiary: #4B2716;
+  --md34-content-tertiary-container: #663C2A;
+  --md34-content-on-tertiary-container: #FFDBCD;
+  --md34-content-inverse-primary: #844C73;
+
+  /* Global Semantic Roles — Dark */
+  --md34-error: #FFB4AB;
+  --md34-on-error: #690005;
+  --md34-error-container: #7A1219;
+  --md34-on-error-container: #FFDAD6;
+
+  --md34-success: #6EE7B7;
+  --md34-on-success: #003828;
+  --md34-success-container: #0D3E31;
+  --md34-on-success-container: #C9EEE4;
+
+  --md34-warning: #FCD34D;
+  --md34-on-warning: #451A03;
+  --md34-warning-container: #4E3407;
+  --md34-on-warning-container: #F8DDA3;
+
+  --md34-info: #82D3E0;
+  --md34-on-info: #00363D;
+  --md34-info-container: #004F58;
+  --md34-on-info-container: #9EEFFD;
+}
+
+/* Chrome Accent Scope (Only overrides accent roles, never surface background) */
+.md34-scope-chrome,
+.md34-app-shell__topbar,
+.md34-app-shell__rail {
+  --md34-primary: var(--md34-chrome-primary);
+  --md34-on-primary: var(--md34-chrome-on-primary);
+  --md34-primary-container: var(--md34-chrome-primary-container);
+  --md34-on-primary-container: var(--md34-chrome-on-primary-container);
+  --md34-secondary: var(--md34-chrome-secondary);
+  --md34-on-secondary: var(--md34-chrome-on-secondary);
+  --md34-secondary-container: var(--md34-chrome-secondary-container);
+  --md34-on-secondary-container: var(--md34-chrome-on-secondary-container);
+  --md34-tertiary: var(--md34-chrome-tertiary);
+  --md34-on-tertiary: var(--md34-chrome-on-tertiary);
+  --md34-tertiary-container: var(--md34-chrome-tertiary-container);
+  --md34-on-tertiary-container: var(--md34-chrome-on-tertiary-container);
+  --md34-inverse-primary: var(--md34-chrome-inverse-primary);
+  --md34-primary-fixed: var(--md34-chrome-primary-fixed);
+  --md34-primary-fixed-dim: var(--md34-chrome-primary-fixed-dim);
+  --md34-on-primary-fixed: var(--md34-chrome-on-primary-fixed);
+  --md34-on-primary-fixed-variant: var(--md34-chrome-on-primary-fixed-variant);
+}
+
+/* Content Accent Scope */
+.md34-scope-content,
+.md34-app-shell__main {
+  --md34-primary: var(--md34-content-primary);
+  --md34-on-primary: var(--md34-content-on-primary);
+  --md34-primary-container: var(--md34-content-primary-container);
+  --md34-on-primary-container: var(--md34-content-on-primary-container);
+  --md34-secondary: var(--md34-content-secondary);
+  --md34-on-secondary: var(--md34-content-on-secondary);
+  --md34-secondary-container: var(--md34-content-secondary-container);
+  --md34-on-secondary-container: var(--md34-content-on-secondary-container);
+  --md34-tertiary: var(--md34-content-tertiary);
+  --md34-on-tertiary: var(--md34-content-on-tertiary);
+  --md34-tertiary-container: var(--md34-content-tertiary-container);
+  --md34-on-tertiary-container: var(--md34-content-on-tertiary-container);
+  --md34-inverse-primary: var(--md34-content-inverse-primary);
+  --md34-primary-fixed: var(--md34-content-primary-fixed);
+  --md34-primary-fixed-dim: var(--md34-content-primary-fixed-dim);
+  --md34-on-primary-fixed: var(--md34-content-on-primary-fixed);
+  --md34-on-primary-fixed-variant: var(--md34-content-on-primary-fixed-variant);
+}
+
+.md34-theme {
+  font-family: var(--md34-font-family);
+  color: var(--md34-on-surface);
+  background-color: var(--md34-surface);
+  background-image:
+    radial-gradient(60% 45% at 12% 8%, color-mix(in srgb, var(--md34-chrome-primary) 9%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 88% 12%, color-mix(in srgb, var(--md34-content-primary) 8%, transparent), transparent 70%);
+  background-attachment: fixed;
+}

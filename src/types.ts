@@ -1,12 +1,22 @@
-export type MdSize = 'sm' | 'md' | 'lg'
+export type MdSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 export type MdButtonVariant = 'filled' | 'tonal' | 'outlined' | 'text' | 'elevated' | 'danger'
 
+export type MdButtonShape = 'round' | 'square'
+
+export type MdButtonTone = 'default' | 'danger'
+
+export type MdButtonGroupVariant = 'connected' | 'standard'
+
 export type MdIconButtonVariant = 'standard' | 'filled' | 'tonal' | 'outlined'
+
+export type MdIconButtonWidth = 'default' | 'narrow' | 'wide'
 
 export type MdCardVariant = 'elevated' | 'filled' | 'outlined'
 
 export type MdChipKind = 'assist' | 'filter' | 'input' | 'suggestion'
+
+export type MdBadgeMode = 'dot' | 'count' | 'tag'
 
 export type MdBadgeVariant =
   | 'neutral'
@@ -25,7 +35,7 @@ export type MdProgressVariant = 'primary' | 'success' | 'warning' | 'danger'
 
 export type MdSkeletonVariant = 'text' | 'rectangle' | 'circle'
 
-export type MdDividerInset = 'none' | 'start' | 'middle'
+export type MdDividerInset = 'none' | 'start' | 'inset' | 'middle'
 
 export type MdSheetMode = 'modal' | 'standard'
 

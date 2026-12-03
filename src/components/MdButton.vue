@@ -6,8 +6,9 @@
     :href="href"
     :disabled="tag === 'button' ? disabled || loading : undefined"
     :aria-disabled="tag !== 'button' && (disabled || loading) ? 'true' : undefined"
+    :aria-pressed="toggle ? selected : undefined"
   >
-    <span v-if="loading" aria-hidden="true">...</span>
+    <span v-if="loading" class="md34-button__spinner" aria-hidden="true" />
     <span v-if="$slots.leading" class="md34-button__leading">
       <slot name="leading" />
     </span>
@@ -22,12 +23,16 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { MdButtonVariant, MdSize } from '@/types'
+import type { MdButtonShape, MdButtonTone, MdButtonVariant, MdSize } from '@/types'
 
 const props = withDefaults(
   defineProps<{
     variant?: MdButtonVariant
     size?: MdSize
+    shape?: MdButtonShape
+    tone?: MdButtonTone
+    toggle?: boolean
+    selected?: boolean
     type?: 'button' | 'submit' | 'reset'
     href?: string
     disabled?: boolean
@@ -37,6 +42,10 @@ const props = withDefaults(
   {
     variant: 'filled',
     size: 'md',
+    shape: 'round',
+    tone: 'default',
+    toggle: false,
+    selected: false,
     type: 'button',
     disabled: false,
     loading: false,
@@ -52,6 +61,9 @@ const classes = computed(() => [
   'md34-focus-ring',
   `md34-button--${props.variant}`,
   props.size !== 'md' ? `md34-button--${props.size}` : '',
+  props.shape === 'square' ? 'md34-button--square' : '',
+  props.tone === 'danger' ? 'md34-button--tone-danger' : '',
+  props.toggle && props.selected ? 'md34-button--selected' : '',
   props.fullWidth ? 'md34-button--full-width' : ''
 ])
 </script>

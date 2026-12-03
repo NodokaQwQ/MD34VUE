@@ -1,0 +1,74 @@
+/* ==========================================================================
+   MD34VUE — Interaction State Layers, Focus Rings, Touch Targets & Glass
+   ========================================================================== */
+
+.md34-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.md34-state-layer {
+  position: relative;
+  overflow: hidden;
+  --md34-state-color: currentColor;
+}
+
+.md34-state-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--md34-state-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md34-motion-expr-effects-fast-duration) var(--md34-motion-expr-effects-fast-curve);
+}
+
+.md34-state-layer:hover::before {
+  opacity: var(--md34-state-hover);
+}
+
+.md34-state-layer:focus-visible::before {
+  opacity: var(--md34-state-focus);
+}
+
+.md34-state-layer:active::before {
+  opacity: var(--md34-state-pressed);
+}
+
+.md34-state-layer[disabled]::before,
+.md34-state-layer[aria-disabled="true"]::before {
+  opacity: 0;
+}
+
+.md34-focus-ring:focus-visible {
+  outline: 2px solid var(--md34-primary);
+  outline-offset: 2px;
+}
+
+/* 48x48dp accessible hit target helper for <=40dp controls */
+.md34-touch-target {
+  position: relative;
+}
+
+.md34-touch-target::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: max(100%, var(--md34-min-touch-target));
+  height: max(100%, var(--md34-min-touch-target));
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md34-state-layer::before {
+    transition: none;
+  }
+}

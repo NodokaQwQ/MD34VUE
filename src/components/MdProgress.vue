@@ -1,6 +1,13 @@
 <template>
   <div
-    v-if="kind === 'linear'"
+    v-if="loading"
+    class="md34-progress md34-progress--loading-morph"
+    :class="`md34-progress--${variant}`"
+    role="progressbar"
+    :aria-label="ariaLabel"
+  />
+  <div
+    v-else-if="kind === 'linear'"
     class="md34-progress md34-progress--linear"
     :class="[`md34-progress--${variant}`, indeterminate ? 'md34-progress--indeterminate' : '']"
     role="progressbar"
@@ -11,6 +18,7 @@
   >
     <span class="md34-progress__track">
       <span class="md34-progress__indicator" :style="indicatorStyle" />
+      <span v-if="!indeterminate && percentage < 100" class="md34-progress__stop" aria-hidden="true" />
     </span>
   </div>
   <div
@@ -40,6 +48,7 @@ const props = withDefaults(
     value?: number
     max?: number
     indeterminate?: boolean
+    loading?: boolean
     variant?: MdProgressVariant
     ariaLabel?: string
   }>(),
@@ -48,6 +57,7 @@ const props = withDefaults(
     value: 0,
     max: 100,
     indeterminate: false,
+    loading: false,
     variant: 'primary',
     ariaLabel: 'Progress'
   }
@@ -55,7 +65,7 @@ const props = withDefaults(
 
 const normalizedValue = computed(() => Math.min(Math.max(props.value, 0), props.max))
 const percentage = computed(() => (props.max > 0 ? (normalizedValue.value / props.max) * 100 : 0))
-const indicatorStyle = computed(() => (props.indeterminate ? undefined : { inlineSize: `${percentage.value}%` }))
+const indicatorStyle = computed(() => (props.indeterminate ? undefined : { width: `${percentage.value}%` }))
 const circleStyle = computed(() => {
   if (props.indeterminate) return undefined
   const circumference = 2 * Math.PI * 18

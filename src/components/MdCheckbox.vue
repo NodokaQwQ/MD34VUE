@@ -5,12 +5,21 @@
         class="md34-sr-only"
         type="checkbox"
         :checked="modelValue"
+        :indeterminate="indeterminate"
         :disabled="disabled"
         :aria-label="ariaLabel || label"
         @change="emit('update:modelValue', ($event.target as HTMLInputElement).checked)"
       />
-      <span class="md34-checkbox__box" aria-hidden="true">
-        <span v-if="modelValue" class="md34-checkbox__mark">✓</span>
+      <span
+        class="md34-checkbox__box"
+        :class="{
+          'md34-checkbox__box--checked': modelValue && !indeterminate,
+          'md34-checkbox__box--indeterminate': indeterminate
+        }"
+        aria-hidden="true"
+      >
+        <span v-if="indeterminate" class="md34-checkbox__mark">–</span>
+        <span v-else-if="modelValue" class="md34-checkbox__mark">✓</span>
       </span>
     </span>
     <span v-if="label || $slots.default" class="md34-choice__label">
@@ -23,11 +32,13 @@
 withDefaults(
   defineProps<{
     modelValue: boolean
+    indeterminate?: boolean
     label?: string
     ariaLabel?: string
     disabled?: boolean
   }>(),
   {
+    indeterminate: false,
     disabled: false
   }
 )
