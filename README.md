@@ -1,172 +1,106 @@
 # MD34VUE
 
-Material Design 3 styled Vue components and CSS tokens for Oproxy frontends.
+Material Design 3 Expressive（Material You）Vue 3 组件库与 CSS 令牌体系，专为 Oproxy 前端设计。
 
-This repository is intended to be consumed as a library by the existing Oproxy Vue 3 frontend. It provides low-dependency components plus a CSS-variable theme layer that can be adopted page by page.
+- **统一中性 Surface 层级**：整页共享中性灰白 / 深灰 Surface 阶梯，不做分区彩色底色。
+- **双色域强调（Dual-Scope）**：应用壳（顶栏 / 侧栏 / 右栏）使用 **Chrome 青蓝作用域**（`#006874` / `#82D3E0`），主工作区使用 **Content 洋红作用域**（`#844C73` / `#F7B2DF`）。
+- **全面对齐 M3 Expressive**：`16dp / 20dp / 28dp` 同心圆角层级、Split Button、Segmented List、Tonal ButtonGroup、44dp Morphing Loading、物理弹簧曲线与 24 色明暗自适应图表色板。
+- **零重依赖**：仅依赖 `vue`（`^3.4.0 || ^3.5.0`），内置内联矢量图标与 SVG 图表组件。
 
-## Install
+> **完整前端接入、视觉规范落地与避坑手册请阅读：[前端接入与 M3 Expressive 视觉规范指南](docs/FRONTEND_INTEGRATION_GUIDE.md)**
+
+---
+
+## 快速开始
+
+### 安装
 
 ```bash
 pnpm add md34vue
 ```
 
-For local development against Oproxy, use a workspace link or package alias from the frontend project.
+本地联调可使用 workspace 链接、`file:../MD34VUE` 或 Vite alias（详见 [接入指南](docs/FRONTEND_INTEGRATION_GUIDE.md#2-快速接入与渐进式迁移)）。
 
-## Usage
+### 全局注册
 
 ```ts
 import { createApp } from 'vue'
-import Md34Vue from 'md34vue'
 import 'md34vue/style.css'
+import Md34Vue from 'md34vue'
+import App from './App.vue'
 
 createApp(App).use(Md34Vue).mount('#app')
 ```
 
-Components are also available as named imports:
+### 按需引入
 
 ```vue
 <script setup lang="ts">
-import { MdButton, MdTextField } from 'md34vue'
+import { MdButton, MdSplitButton, MdCard, MdDataTable } from 'md34vue'
 </script>
 ```
 
-## Components
+### 挂载主题与切换暗色模式
 
-- `MdAppShell`
-- `MdBadge`
-- `MdBulkActionsBar`
-- `MdButton`
-- `MdCard`
-- `MdCheckbox`
-- `MdChip`
-- `MdDataTable`
-- `MdDateRangeField`
-- `MdDialog`
-- `MdDivider`
-- `MdEmptyState`
-- `MdIconButton`
-- `MdLanguageSwitcher`
-- `MdList`
-- `MdMenu`
-- `MdPageHeader`
-- `MdPagination`
-- `MdProgress`
-- `MdRadioGroup`
-- `MdSearchField`
-- `MdSegmentedButton`
-- `MdSelect`
-- `MdSideSheet`
-- `MdSkeleton`
-- `MdSlider`
-- `MdSnackbar`
-- `MdStatCard`
-- `MdSwitch`
-- `MdTableToolbar`
-- `MdTabs`
-- `MdTextArea`
-- `MdTextField`
-- `MdTooltip`
+在 `<html>` 上添加 `.md34-theme` 并通过 `data-theme="light" | "dark"`（或 `.dark`）切换明暗主题：
 
-## M3 Guideline Check
-
-The library uses Material Design 3 for component purpose, shape, density, and state behavior. It intentionally keeps Oproxy colors instead of Material Theme Builder output.
-
-| Oproxy need | MD34VUE component | M3 reference | Current coverage |
-| --- | --- | --- | --- |
-| Top bar, side navigation, mini rail, collapsed sidebar | `MdAppShell` | Navigation rail / drawer / app bar patterns | Covered. Chrome scope uses cyan; main content uses magenta. No breadcrumb by decision. |
-| Primary and secondary actions | `MdButton`, `MdIconButton` | Buttons, icon buttons | Covered: filled default, tonal, outlined, text, elevated, danger, icon variants. |
-| Locale switching | `MdLanguageSwitcher` | Menus, icon buttons | Covered: topbar-ready language trigger, current locale state, menu selection, icon/check slots. |
-| Filled form controls | `MdTextField`, `MdTextArea`, `MdSearchField`, `MdSelect` | Text fields, search | Covered: filled default, outlined optional, supporting/error text, prefix/suffix slots. |
-| Binary and option selection | `MdCheckbox`, `MdRadioGroup`, `MdSwitch`, `MdSlider`, `MdSegmentedButton` | Checkbox, radio button, switch, slider, segmented button | Covered: standard states, disabled states, single-select segmented controls. |
-| Filtering and status chips | `MdChip`, `MdBadge` | Chips, badges | Covered: assist/filter/input/suggestion chips; badge status variants mapped to Oproxy states. |
-| Admin tables | `MdDataTable`, `MdTableToolbar`, `MdPagination`, `MdBulkActionsBar` | Material table conventions plus M3 surfaces/state layers | Covered: sorting, row selection, loading/empty slots, filters/actions toolbar, pagination/footer slots, compact density. |
-| Page stats and repeated surfaces | `MdCard`, `MdStatCard`, `MdList`, `MdDivider` | Cards, lists, dividers | Covered: elevated/filled/outlined cards, scan-friendly list rows, dividers and stat cards. |
-| Dialog/detail/secondary panels | `MdDialog`, `MdSideSheet`, `MdMenu`, `MdTooltip` | Dialogs, side sheets, menus, tooltips | Covered: modal dialog, modal side sheet, contextual menus, plain/rich tooltips. |
-| Async feedback | `MdProgress`, `MdSkeleton`, `MdSnackbar`, `MdEmptyState` | Progress indicators, snackbar | Covered: linear/circular progress, determinate/indeterminate, skeleton placeholders, snackbar action/close. |
-| Date range filters | `MdDateRangeField` | Date picker/date input patterns | Covered for Oproxy table filtering: presets plus start/end filled date fields. Full calendar grid can be added later if needed. |
-
-M3 pages used for this pass include:
-
-- https://m3.material.io/components
-- https://m3.material.io/components/buttons/guidelines
-- https://m3.material.io/components/text-fields/guidelines
-- https://m3.material.io/components/chips/guidelines
-- https://m3.material.io/components/dialogs/guidelines
-- https://m3.material.io/components/menus/guidelines
-- https://m3.material.io/components/navigation-rail/guidelines
-- https://m3.material.io/components/navigation-drawer/guidelines
-- https://m3.material.io/components/tabs/guidelines
-- https://m3.material.io/components/segmented-buttons/guidelines
-- https://m3.material.io/components/progress-indicators/guidelines
-- https://m3.material.io/components/snackbar/guidelines
-- https://m3.material.io/components/tooltips/guidelines
-- https://m3.material.io/components/lists/guidelines
-- https://m3.material.io/components/cards/guidelines
-- https://m3.material.io/components/side-sheets/guidelines
-- https://m3.material.io/styles/shape/corner-radius-scale
-
-Data tables do not currently have a full standalone M3 guideline page with the same coverage as the other components, so `MdDataTable` follows Material table conventions and the real Oproxy table usage: fixed toolbar/filter/action zones, row selection, sortable headers, loading/empty states, compact density, pagination, and bulk actions.
-
-## Oproxy Coverage
-
-The current Oproxy frontend in `Oproxy.sub2api/frontend` uses these common UI categories:
-
-- Layout: `AppLayout`, `AppHeader`, `AppSidebar`, `TablePageLayout`
-- Forms: `Input`, `TextArea`, `SearchInput`, `Select`, `Toggle`, `DateRangePicker`
-- Tables: `DataTable`, `Pagination`, sticky/action columns, bulk action bars, table filters
-- Feedback: `Toast`, `Skeleton`, `LoadingSpinner`, `NavigationProgress`, `EmptyState`
-- Overlays: `BaseDialog`, `ConfirmDialog`, detail dialogs, payment dialogs, export progress dialogs
-- Status and data display: `StatusBadge`, `GroupBadge`, `PlatformTypeBadge`, `VersionBadge`, `StatCard`, usage progress bars
-- Contextual help and menus: `HelpTooltip`, action popovers, endpoint popovers
-- Locale switching: existing `LocaleSwitcher` can wrap `MdLanguageSwitcher` while keeping `vue-i18n` and `setLocale` in Oproxy.
-
-MD34VUE now provides standardized primitives for those categories. Business-specific components such as payment method cards, provider selectors, group selectors, model whitelist selectors, QR payment panels, and account OAuth flows should be migrated as Oproxy-side wrappers around these primitives, not moved wholesale into this library.
-
-## Theme
-
-The color tokens follow the Oproxy design spec in `Art/配色与图标/设计规范.ai`. The component shape tokens follow the Material shape scale, but the color palette does not use Material Theme Builder output.
-
-```css
-:root {
-  --md34-primary: #2297a6;
-  --md34-secondary: #b9569a;
-  --md34-background: #f1f1f1;
-  --md34-surface: #f0efef;
-  --md34-outline: #b6b4b5;
-}
+```html
+<html lang="zh-CN" class="md34-theme" data-theme="light">
 ```
 
-Shape tokens:
+---
 
-- `--md34-shape-extra-small: 4px`
-- `--md34-shape-small: 8px`
-- `--md34-shape-medium: 12px`
-- `--md34-shape-large: 16px`
-- `--md34-shape-extra-large: 28px`
-- `--md34-shape-full: 999px`
+## 组件总览（42 个）
 
-Color scopes:
+- **布局与导航**：`MdAppShell`、`MdPageHeader`、`MdTabs`
+- **操作 Actions**：`MdButton`、`MdSplitButton`、`MdIconButton`、`MdButtonGroup`、`MdSegmentedButton`、`MdMenu`
+- **容器 Containment**：`MdCard`、`MdStatCard`、`MdList`、`MdDivider`、`MdDialog`、`MdSideSheet`
+- **表单与选择**：`MdTextField`、`MdTextArea`、`MdSearchField`、`MdSelect`、`MdDateRangeField`、`MdSwitch`、`MdCheckbox`、`MdRadioGroup`、`MdSlider`、`MdChip`、`MdLanguageSwitcher`
+- **状态与反馈**：`MdBadge`、`MdProgress`、`MdSnackbar`、`MdTooltip`、`MdSkeleton`、`MdEmptyState`
+- **数据可视化**：`MdChartCard`、`MdLineChart`、`MdDonutChart`、`MdBarChart`、`MdSegmentedProgress`
+- **后台数据管理**：`MdDataTable`、`MdTableToolbar`、`MdBulkActionsBar`、`MdPagination`
+- **图标**：`MdIcon`
 
-- `.md34-scope-chrome` is for app chrome: top bar, side navigation, mini rail, and global navigation. It uses the cyan palette from `color-blue.md`.
-- `.md34-scope-content` is for page content and business operations. It uses the magenta palette from `color-red.md`.
-- Price and warning states use `#E8A11F`.
-- Success, completion, and positive balance states use `#35BD9A`.
+---
 
-The app shell applies chrome scope to the top bar and rail, and content scope to the main panel by default.
+## 核心主题令牌速查
 
-Layout decisions:
+```css
+/* 统一中性 Surface（Light / Dark 自动切换） */
+--md34-surface: #F6F6F8;                  /* Dark: #121216 */
+--md34-surface-container-low: #F0F0F4;    /* Dark: #18181D */
+--md34-surface-container: #EAEAEF;        /* Dark: #1E1E24 */
+--md34-surface-container-high: #E4E4EA;   /* Dark: #26262E */
+--md34-surface-container-highest: #DDDDE4;/* Dark: #30303A */
 
-- Desktop shell uses an edgeless top bar + side navigation + content panel.
-- The side rail owns the full viewport height, and the top bar starts after the rail instead of drawing over it.
-- Mini rail and collapsed side navigation are supported.
-- Breadcrumbs are intentionally not part of the base shell.
-- Form controls default to `filled`.
-- Component text is provided by the consuming Oproxy app i18n layer.
+/* 双色域强调（按 .md34-scope-chrome / .md34-scope-content 自动映射至 --md34-primary 等角色） */
+--md34-chrome-primary: #006874;           /* Dark: #82D3E0 */
+--md34-content-primary: #844C73;          /* Dark: #F7B2DF */
 
-## Development
+/* 全局语义色 */
+--md34-success: #35BD9A;                  /* Dark: #6EE7B7 */
+--md34-warning: #E8A11F;                  /* Dark: #FCD34D */
+--md34-error: #BA1A1A;                    /* Dark: #FFB4AB */
+--md34-info: #006874;                     /* Dark: #82D3E0 */
+
+/* M3 Expressive 圆角阶梯 */
+--md34-shape-extra-small: 4px;
+--md34-shape-small: 8px;
+--md34-shape-medium: 12px;
+--md34-shape-large: 16px;
+--md34-shape-large-increased: 20px;
+--md34-shape-extra-large: 28px;
+--md34-shape-full: 9999px;
+```
+
+完整令牌规范、Z-Index 阶梯、Tailwind 兼容策略、避坑清单与 PR 自查表请查看 [docs/FRONTEND_INTEGRATION_GUIDE.md](docs/FRONTEND_INTEGRATION_GUIDE.md)。
+
+---
+
+## 本地开发与预览
 
 ```bash
-pnpm install
-pnpm dev
-pnpm build
+pnpm install   # 或 npm install --no-package-lock
+pnpm dev       # 启动全量 42 组件实时预览页
+pnpm build     # 执行 vue-tsc --noEmit && vite build
 ```
